@@ -665,8 +665,8 @@ function Gallery() {
         <main>{isTheme ? <ThemePage theme={theme} /> : design ? <DesignPage entry={design} /> : <Page />}
           <footer className="site-license">
             © 2026 Chris Zhang (Tzen UI)
-            <JumpLink href="./LICENSE.txt">MIT License</JumpLink>
-            <JumpLink href="./THIRD_PARTY_NOTICES.txt">Third-party notices</JumpLink>
+            <JumpLink href="/LICENSE.txt">MIT License</JumpLink>
+            <JumpLink href="/THIRD_PARTY_NOTICES.txt">Third-party notices</JumpLink>
           </footer>
         </main>
         {!isTheme && !design && current.insights?.length > 0 && !open && <DesignInsights spec={current} />}
