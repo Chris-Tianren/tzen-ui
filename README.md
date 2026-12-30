@@ -15,3 +15,7 @@ Run `npm ci`, then `npm run dev`. Open [Introduction](http://127.0.0.1:5196/desi
 - `node recommend.mjs input primary-task narrow email` shows the reasoning behind the input recommendations after a build.
 
 The site provides component guidance in `/components.json`, token definitions in `/tokens.json` and motion guidance in `/motion.json`.
+
+## License
+
+Tzen UI code, tokens, documentation and Design Insights are available under the [MIT License](LICENSE). Third-party materials retain their [original licenses and notices](THIRD_PARTY_NOTICES.txt).

@@ -64,3 +64,6 @@
 .env*
 *.local.*
 .DS_Store
+
+!/LICENSE
+!/THIRD_PARTY_NOTICES.txt

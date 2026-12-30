@@ -2,8 +2,10 @@
   "name": "@tzen-ui/react",
   "version": "0.1.0",
   "type": "module",
+  "license": "MIT",
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "exports": {
     ".": {

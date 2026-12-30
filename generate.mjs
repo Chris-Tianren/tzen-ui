@@ -52,6 +52,8 @@ for(const [,name] of styles.matchAll(/var\((--[\w-]+)/g))assert(declared.has(nam
 mkdirSync("dist",{recursive:true})
 mkdirSync("public",{recursive:true})
 for(const file of ["dist/styles.css","tzen.generated.css"])writeFileSync(file,styles)
+writeFileSync("public/LICENSE.txt",read("LICENSE"))
+writeFileSync("public/THIRD_PARTY_NOTICES.txt",read("THIRD_PARTY_NOTICES.txt"))
 writeFileSync("public/motion.json",JSON.stringify(motion,null,2)+"\n")
 writeFileSync("public/tokens.json",JSON.stringify({primitive,semantic,component,variants},null,2)+"\n")
 writeFileSync("src/defaults.generated.ts","export const textareaRows = "+values.textarea[names.textarea.rows]+";\n")
