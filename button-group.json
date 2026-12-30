@@ -1,0 +1,43 @@
+{
+  "tokens": {
+    "--tzen-button-group-background-color": "rgb(24 28 40 / 3%)",
+    "--tzen-button-group-divider-width": "1px",
+    "--tzen-button-group-divider-color": "rgb(24 28 40 / 12%)",
+    "--tzen-button-group-text-color": "#68696d",
+    "--tzen-button-group-text-color-active": "#111",
+    "--tzen-button-group-background-color-pressed": "#fff",
+    "--tzen-button-group-box-shadow-pressed": "0 1px 3px #181c2826, 0 0 0 1px #181c2808"
+  },
+  "anatomy": [
+    [
+      "Track",
+      "A continuous surface with an 8px radius and no outer border joins the actions. Only the outer corners follow the track radius. Shared edges stay square, even when pressed.",
+      "root"
+    ],
+    [
+      "Action",
+      "Each button has its own target. Medium buttons are 32px tall with 12px of horizontal padding.",
+      "action"
+    ],
+    [
+      "Divider",
+      "A 1px line at 12% opacity separates neighbors. Both adjacent lines disappear during a press.",
+      "divider"
+    ],
+    [
+      "Press surface",
+      "A white plate lifts the pressed action. It moves down 0.5px and scales to 99.5%, then clears on release. The accent border appears at 30% during a pointer press.",
+      "pressed"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Group closely related commands such as zoom out, reset and zoom in.",
+      "Keep the order predictable. Use a shared size and label the group by its purpose."
+    ],
+    "When to avoid": [
+      "Use a radio group or segmented control when one choice must stay selected.",
+      "Use a toolbar for multiple sets of tools. Give a destructive action space away from frequent commands."
+    ]
+  }
+}

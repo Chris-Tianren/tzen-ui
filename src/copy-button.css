@@ -1,0 +1,26 @@
+.tzen-copy[data-look="quiet"] {
+  color: #202123;
+}
+.tzen-copy[data-look="quiet"]:enabled:hover {
+  background: rgb(32 33 35 / 7%);
+}
+.tzen-copy .tzen-swap > span:last-child svg {
+  color: #078348;
+}
+.tzen-copy:is([data-look="default"], [data-look="primary"])
+  .tzen-swap
+  > span:last-child
+  svg {
+  color: #73e5a4;
+}
+.tzen-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tzen-copy[data-copy-state="error"] .tzen-swap > span:last-child svg {
+  color: inherit;
+}

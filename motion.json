@@ -1,0 +1,17 @@
+{
+  "--tzen-motion-soft-hover-scale": 1.01,
+  "--tzen-motion-soft-press-scale": "var(--tzen-action-press-scale)",
+  "--tzen-motion-soft-press-translate-y": "0.5px",
+  "--tzen-motion-soft-duration": "var(--tzen-duration-default)",
+  "--tzen-motion-soft-exit-duration": "var(--tzen-duration-quick)",
+  "--tzen-motion-soft-enter-duration": "var(--tzen-duration-default)",
+  "--tzen-motion-soft-enter-delay": "100ms",
+  "--tzen-motion-soft-blur-radius": "1px",
+  "--tzen-motion-soft-draw-duration": "var(--tzen-duration-gentle)",
+  "--tzen-motion-soft-draw-delay": "100ms",
+  "--tzen-motion-soft-feedback-duration": "1600ms",
+  "--tzen-motion-soft-ease-out": "var(--tzen-ease-in)",
+  "--tzen-motion-soft-ease-in": "var(--tzen-ease-out)",
+  "--tzen-motion-soft-ease-draw": "var(--tzen-ease-out)",
+  "--tzen-motion-soft-ease-press": "var(--tzen-ease-out)"
+}

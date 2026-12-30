@@ -1,0 +1,279 @@
+.di-launch,
+#di-panel {
+  --surface: #fff;
+  --ink: #21231f;
+  --muted: #616460;
+  --soft: #f3f4f1;
+  --line: #e1e3de;
+  --accent: #185fc5;
+  position: fixed;
+  inset: auto 22px max(22px, env(safe-area-inset-bottom)) auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 10px 38px #141c2914,
+    0 2px 6px #1112;
+  font: 500 14px/1.45 var(--tzen-font-family-body);
+  margin: 0;
+  box-sizing: border-box;
+}
+[data-theme="Dark"] :is(.di-launch, #di-panel) {
+  --surface: #26272a;
+  --ink: #fafafa;
+  --muted: #bcbec3;
+  --line: #414247;
+  --soft: #1b1c1f;
+  --accent: #92bbff;
+}
+.di-launch {
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.di-launch:hover {
+  background: var(--soft);
+}
+#di-panel {
+  width: min(388px, 100vw - 32px);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 21px;
+  padding: 16px 20px 12px;
+  transform-origin: bottom right;
+}
+#di-panel :is(.di-row, .di-options) button,
+#di-panel .di-action {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  padding: 0;
+}
+#di-panel :is(.di-row, .di-options) button:hover,
+#di-panel .di-action:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.di-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.di-row span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.di-row span:first-of-type:not(:first-child) {
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  margin-left: 4px;
+}
+.di-row button {
+  width: 32px;
+  height: 32px;
+}
+.di-row button[aria-label="Close insights"],
+.di-row button[aria-label="Previous insight"] {
+  margin-left: auto;
+}
+.di-title {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.65px;
+  font-weight: 600;
+  margin: 16px 0;
+}
+.di-stage {
+  background:
+    radial-gradient(var(--line) 0.8px, transparent 1px) 0 0/13px 13px,
+    var(--soft);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  min-height: 232px;
+  padding: 12px;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+}
+.di-fields {
+  width: min(248px, 100%);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.di-layout > div {
+  display: grid;
+  grid-template-columns: 0fr 1fr;
+  align-items: center;
+}
+.di-layout input {
+  grid-column: 2;
+}
+.di-layout label {
+  grid-column: 1/-1;
+}
+.di-left > div {
+  grid-template-columns: 0.36fr 1fr;
+}
+.di-left label {
+  grid-column: 1;
+  margin: 0;
+}
+#di-panel .di-action {
+  justify-self: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  margin-top: 5px;
+  font-size: 13px;
+}
+#di-help {
+  font-size: 12px;
+  margin-top: 6px;
+  color: var(--muted);
+}
+#di-help[data-error="true"] {
+  color: #bf3737;
+}
+[data-theme="Dark"] #di-help[data-error="true"] {
+  color: #ff9999;
+}
+
+.di-options {
+  display: flex;
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 3px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.di-options button {
+  flex: 1;
+  height: 31px;
+}
+#di-panel .di-options button[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 4px #0002;
+}
+.di-copy {
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.52;
+  margin: 15px 0 18px;
+  min-height: 6.08em;
+}
+.di-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  gap: 2px;
+}
+.di-bottom span {
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.di-bottom button:has(~ button[aria-label="Previous insight"]) {
+  width: 22px;
+}
+.di-bottom button:has(~ button[aria-label="Previous insight"])::after {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--line);
+}
+.di-bottom button[aria-current]::after {
+  background: var(--accent);
+}
+@media (max-width: 500px) {
+  #di-panel,
+  .di-launch {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  #di-panel {
+    width: calc(100vw - 24px);
+    padding: 12px 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #di-panel:popover-open {
+    animation: di-open 0.19s ease-out;
+  }
+  @keyframes di-open {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  .di-layout > div {
+    transition: grid-template-columns 0.22s;
+  }
+  .di-fields input {
+    transition:
+      height 0.22s,
+      border-color var(--tzen-input-transition-duration);
+  }
+}
+.di-center {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.di-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.di-center > span,
+.di-fields > span,
+.di-stage output {
+  font-size: 13px;
+  color: var(--muted);
+}
+.di-stage .tzen-textarea {
+  max-width: 100%;
+}
+.di-starred {
+  align-self: start;
+  padding-top: 16px;
+}
+.di-starred .di-line {
+  justify-content: flex-start;
+}
+.di-file {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.di-file[aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-7px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .di-file {
+    transition:
+      opacity 160ms,
+      transform 160ms,
+      visibility 160ms;
+  }
+}
+.tzen-button.di-launch{position:fixed;height:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 38px #141c2914,0 2px 6px #1112}
+.di-bottom button[aria-current] .tzen-button-content:empty,.di-bottom button:has(~ button[aria-label="Previous insight"]) .tzen-button-content:empty{display:none}
+.di-options .tzen-button-content{white-space:normal}

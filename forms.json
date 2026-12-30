@@ -1,0 +1,58 @@
+{
+  "label": {
+    "--tzen-label-font-size": "var(--tzen-control-font-size)",
+    "--tzen-label-font-weight": "var(--tzen-text-weight-medium)",
+    "--tzen-label-line-height": 1.2,
+    "--tzen-label-letter-spacing": "0px",
+    "--tzen-label-marker-gap": "4px",
+    "--tzen-label-control-gap": "var(--tzen-control-gap)",
+    "--tzen-label-text-opacity": "95%",
+    "--tzen-label-disabled-opacity": "var(--tzen-opacity-disabled)",
+    "--tzen-label-marker-font-size": "13px"
+  },
+  "input": {
+    "--tzen-input-height": "var(--tzen-control-height)",
+    "--tzen-input-border-radius": "var(--tzen-control-border-radius)",
+    "--tzen-input-padding-inline": "var(--tzen-control-padding-inline)",
+    "--tzen-input-font-size": "var(--tzen-control-font-size)",
+    "--tzen-input-font-weight": "var(--tzen-text-weight-regular)",
+    "--tzen-input-placeholder-opacity": "55%",
+    "--tzen-input-border-width": "var(--tzen-control-border-width)",
+    "--tzen-input-border-opacity": "14%",
+    "--tzen-input-inset-shadow-opacity": "4%",
+    "--tzen-input-border-opacity-hover": "32%",
+    "--tzen-input-border-opacity-focus": "var(--tzen-opacity-border-focus)",
+    "--tzen-input-transition-duration": "var(--tzen-duration-default)"
+  },
+  "field": {
+    "--tzen-field-feedback-gap": "var(--tzen-control-gap)",
+    "--tzen-field-feedback-font-size": "13px"
+  },
+  "textarea": {
+    "--tzen-textarea-min-height": "72px",
+    "--tzen-textarea-max-height": "288px",
+    "--tzen-textarea-rows": 3
+  },
+  "switch": {
+    "--tzen-switch-width": "34px",
+    "--tzen-switch-height": "20px",
+    "--tzen-switch-inset": "2px",
+    "--tzen-switch-border-width": "1px",
+    "--tzen-switch-radius": "16px",
+    "--tzen-switch-thumb-radius": "14px",
+    "--tzen-switch-on": "#145bd7",
+    "--tzen-switch-on-dark": "#83b3ff",
+    "--tzen-switch-off": "#b7bdc7",
+    "--tzen-switch-off-dark": "#555963",
+    "--tzen-switch-thumb-color": "#ffffff",
+    "--tzen-switch-thumb-shadow": "18%",
+    "--tzen-switch-duration": "var(--tzen-duration-default)",
+    "--tzen-switch-stretch": "2px",
+    "--tzen-switch-hover": "8%",
+    "--tzen-switch-disabled-opacity": "var(--tzen-opacity-disabled)",
+    "--tzen-switch-label-gap": "10px",
+    "--tzen-switch-target": "36px",
+    "--tzen-switch-row-gap": "6px",
+    "--tzen-switch-ease": "var(--tzen-ease-out)"
+  }
+}

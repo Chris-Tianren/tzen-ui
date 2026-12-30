@@ -1,0 +1,11 @@
+{
+  "tokens": {
+    "--tzen-toggle-group-gap": "3px",
+    "--tzen-toggle-group-inset": "3px",
+    "--tzen-toggle-group-padding": "10px",
+    "--tzen-toggle-group-track": "var(--tzen-button-group-background-color)",
+    "--tzen-toggle-group-selection": "var(--tzen-button-group-background-color-pressed)",
+    "--tzen-toggle-group-shadow": "var(--tzen-button-group-box-shadow-pressed)",
+    "--tzen-toggle-group-press-opacity": "var(--tzen-action-press-opacity)"
+  }
+}

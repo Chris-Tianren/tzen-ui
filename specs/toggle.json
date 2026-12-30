@@ -1,0 +1,233 @@
+{
+  "id": "toggle",
+  "title": "Toggle",
+  "order": 120,
+  "category": "Forms and selection",
+  "source": "toggle.json",
+  "inspector": "Toggle",
+  "overview": "Keep a tool or filter on until the next press. Try Bold and Starred independently.",
+  "interaction": "Tab to either toggle. Space or Enter changes that option once. Only the selected tint remains when the pointer leaves. Pointer presses show a 30% accent border until release. Keyboard focus uses the full accent inside the same boundary.",
+  "accessibility": "Keep the name stable across both states. Give an icon-only toggle an aria-label. The button exposes aria-pressed automatically.",
+  "states": [
+    "Off",
+    "On",
+    "Hover",
+    "Pressed",
+    "Focus",
+    "Disabled"
+  ],
+  "related": [
+    "button",
+    "toolbar",
+    "checkbox",
+    "radio"
+  ],
+  "api": {
+    "pressed": "Boolean controlled value.",
+    "defaultPressed": "Initial uncontrolled value. Defaults to false.",
+    "onPressedChange": "Receives the next boolean value.",
+    "icon": "Decorative icon. Omit children for an icon-only button.",
+    "children": "Visible label.",
+    "disabled": "Prevent activation and remove from keyboard navigation."
+  },
+  "usage": {
+    "When to use": [
+      "Toggle a tool like Bold or a filter like Starred. Let the content reflect the change immediately."
+    ],
+    "When to avoid": [
+      "Use Button for a one-time command, Checkbox for a form choice and Radio for mutually exclusive options."
+    ]
+  },
+  "anatomy": [
+    [
+      "Surface",
+      "The 32px surface keeps a transparent 1px border. A press briefly colors it. Keyboard focus keeps it visible.",
+      "root"
+    ],
+    [
+      "Icon",
+      "A 16px symbol stays centered in the square control.",
+      "icon"
+    ],
+    [
+      "Label",
+      "A short name sits 6px from the icon and stays the same in both states.",
+      "label"
+    ]
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "height": [
+          "--tzen-toggle-height"
+        ],
+        "min-width": [
+          "--tzen-toggle-height"
+        ],
+        "border-radius": [
+          "--tzen-toggle-radius"
+        ],
+        "border-width": [
+          "--tzen-toggle-border-width"
+        ],
+        "border-color": [
+          "--tzen-toggle-tone",
+          "--tzen-toggle-border-opacity"
+        ],
+        "background-color": [
+          "--tzen-toggle-paper",
+          "--tzen-toggle-wash"
+        ],
+        "color": [
+          "--tzen-toggle-ink"
+        ],
+        "padding-inline": [
+          "--tzen-toggle-padding-inline"
+        ],
+        "gap": [
+          "--tzen-toggle-gap"
+        ],
+        "transition-timing-function": ["--tzen-ease-in-out", "--tzen-ease-out"],
+        "transition-duration": [
+          "--tzen-toggle-duration"
+        ]
+      },
+      "states": {
+        "hover": {
+          "background-color": [
+            "--tzen-toggle-paper",
+            "--tzen-toggle-tone",
+            "--tzen-toggle-hover-tint"
+          ]
+        },
+        "selected": {
+          "background-color": [
+            "--tzen-toggle-paper",
+            "--tzen-toggle-theme",
+            "--tzen-toggle-selected-tint"
+          ],
+          "color": [
+            "--tzen-toggle-theme"
+          ]
+        },
+        "selected-hover": {
+          "background-color": [
+            "--tzen-toggle-paper",
+            "--tzen-toggle-theme",
+            "--tzen-toggle-selected-tint",
+            "--tzen-toggle-hover-tint"
+          ]
+        },
+        "active": {
+          "transform": [
+            "--tzen-toggle-pressed-scale"
+          ]
+        },
+        "disabled": {
+          "opacity": [
+            "--tzen-toggle-disabled-opacity"
+          ]
+        },
+        "icon-only": {
+          "padding-inline": []
+        },
+        "focus-visible": {
+          "border-color": [
+            "--tzen-toggle-theme"
+          ]
+        },
+        "pointer-press": {
+          "border-color": [
+            "--tzen-toggle-theme",
+            "--tzen-action-press-opacity"
+          ]
+        }
+      }
+    },
+    "icon": {
+      "target": "icon",
+      "properties": {
+        "width": [
+          "--tzen-toggle-icon-size"
+        ],
+        "height": [
+          "--tzen-toggle-icon-size"
+        ],
+        "color": [
+          "--tzen-toggle-tone"
+        ]
+      }
+    },
+    "label": {
+      "target": "label",
+      "properties": {
+        "font-family": [
+          "--tzen-font-family-body"
+        ],
+        "color": [
+          "--tzen-toggle-tone"
+        ]
+      }
+    }
+  },
+  "insights": [
+    {
+      "id": "persistence",
+      "question": "Should the button stay highlighted?",
+      "fallback": "mode",
+      "constraints": [
+        "Keep a toggle’s accessible name stable and expose its state with aria-pressed. Use a Button for one-time commands."
+      ],
+      "choices": [
+        {
+          "id": "mode",
+          "label": "Filter",
+          "when": [
+            "filter",
+            "formatting"
+          ],
+          "recommendation": "Keep the tint while the filter is active.",
+          "reason": "Hover ends when the pointer leaves. The tint tells people why some files are still hidden."
+        },
+        {
+          "id": "command",
+          "label": "One-time action",
+          "when": [
+            "one-time"
+          ],
+          "recommendation": "Use a regular button to clear a filter.",
+          "reason": "Reset happens once. A lasting highlight would make it look like a second filter."
+        }
+      ]
+    },
+    {
+      "id": "naming",
+      "question": "Can the icon stand alone?",
+      "fallback": "label",
+      "constraints": [
+        "Give icon-only controls an accessible name."
+      ],
+      "choices": [
+        {
+          "id": "label",
+          "label": "File list",
+          "when": [
+            "ambiguous-icon"
+          ],
+          "recommendation": "Add a label when a star could mean either filtering a list or marking a file.",
+          "reason": "The word Starred names the subset people will see."
+        },
+        {
+          "id": "icon",
+          "label": "Text editor",
+          "when": [
+            "familiar-tool"
+          ],
+          "recommendation": "Use an icon alone for a familiar tool in a clear context.",
+          "reason": "In a text editor, the bold B and the changing text make the effect easy to recognize."
+        }
+      ]
+    }
+  ]
+}

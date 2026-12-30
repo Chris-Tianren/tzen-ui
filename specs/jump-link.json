@@ -1,0 +1,151 @@
+{
+  "id": "jump-link",
+  "title": "Jump Link",
+  "order": 40,
+  "category": "Actions",
+  "inspector": "Jump",
+  "api": {
+    "href": "Destination URL",
+    "external": "Open in a new tab",
+    "indicator": "arrow, square or none"
+  },
+  "accessibility": "Use descriptive destination text.",
+  "interaction": "Enter follows the link. Keyboard focus stays visible.",
+  "related": [
+    "button"
+  ],
+  "source": "jump-link.json",
+  "overview": "Take readers to another page, a section or an external site.",
+  "states": [
+    "Default",
+    "Hover",
+    "Focus"
+  ],
+  "variants": [
+    "inline",
+    "plain"
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "gap": [
+          "--tzen-jump-link-gap"
+        ],
+        "transition-timing-function": ["--tzen-ease-in-out"],
+        "transition-duration": [
+          "--tzen-jump-link-transition-duration"
+        ],
+        "border-radius": [
+          "--tzen-jump-link-focus-radius"
+        ],
+        "font-size": [
+          "--tzen-jump-link-font-size"
+        ],
+        "font-weight": [
+          "--tzen-jump-link-font-weight"
+        ],
+        "font-family": [
+          "--tzen-font-family-body"
+        ]
+      },
+      "states": {
+        "hover": {
+          "color": [
+            "--tzen-jump-link-accent-color"
+          ]
+        }
+      }
+    },
+    "label": {
+      "target": "label",
+      "properties": {
+        "font-size": [
+          "--tzen-jump-link-font-size"
+        ],
+        "font-weight": [
+          "--tzen-jump-link-font-weight"
+        ]
+      }
+    },
+    "underline": {
+      "target": "label",
+      "properties": {
+        "text-decoration-thickness": [
+          "--tzen-jump-link-underline-width"
+        ],
+        "text-underline-offset": [
+          "--tzen-jump-link-underline-offset"
+        ]
+      },
+      "when": "inline"
+    },
+    "indicator": {
+      "target": "indicator",
+      "properties": {
+        "width": [
+          "--tzen-jump-link-icon-size"
+        ],
+        "height": [
+          "--tzen-jump-link-icon-size"
+        ],
+        "transition-timing-function": ["--tzen-ease-out"],
+        "transition-duration": [
+          "--tzen-jump-link-transition-duration"
+        ]
+      },
+      "states": {
+        "hover": {
+          "transform": [
+            "--tzen-jump-link-hover-translate-x"
+          ]
+        }
+      }
+    },
+    "focus": {
+      "target": "self",
+      "properties": {
+        "outline-width": [
+          "--tzen-jump-link-focus-width"
+        ],
+        "outline-offset": [
+          "--tzen-jump-link-focus-offset"
+        ],
+        "outline-color": [
+          "--tzen-jump-link-accent-color"
+        ]
+      },
+      "when": "focus-visible"
+    }
+  },
+  "insights": [
+    {
+      "id": "underline",
+      "question": "When does a link need an underline?",
+      "fallback": "inline",
+      "constraints": [
+        "Name the destination and retain a visible keyboard focus indicator."
+      ],
+      "choices": [
+        {
+          "id": "inline",
+          "label": "In a sentence",
+          "when": [
+            "running-text"
+          ],
+          "recommendation": "Underline links inside prose.",
+          "reason": "The line separates a destination from surrounding words even when their colors are similar."
+        },
+        {
+          "id": "plain",
+          "label": "Navigation",
+          "when": [
+            "navigation-list"
+          ],
+          "recommendation": "Try plain links in a list of destinations.",
+          "reason": "Consistent alignment and arrows already signal where each row leads."
+        }
+      ]
+    }
+  ]
+}

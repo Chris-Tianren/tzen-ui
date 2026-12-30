@@ -1,0 +1,5 @@
+{
+  "description": "Apply a setting immediately and keep its name stable.",
+  "prompt": "Add a Tzen UI Switch labeled {Setting}. Bind checked and onChange to the current setting. Apply the change immediately and keep the label stable. If the change requires Save, use a Checkbox instead.",
+  "fields": { "Setting": "File extensions" }
+}

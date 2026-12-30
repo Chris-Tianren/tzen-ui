@@ -1,0 +1,10 @@
+{
+  "description": "Field combines a single-line input with a persistent label, a hint and validation feedback.",
+  "prompt": "Create a required Tzen UI Field labeled “{Label}” with type {Type}. Show “{Hint}” below it. Validate on blur and display “{Error}” for an invalid value. Preserve the input, keep the hint linked and clear the error when corrected.",
+  "fields": {
+    "Label": "Work email",
+    "Type": ["email", "url"],
+    "Hint": "We’ll send your invitation here.",
+    "Error": "Enter a valid work email address."
+  }
+}

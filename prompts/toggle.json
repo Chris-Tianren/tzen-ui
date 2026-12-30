@@ -1,0 +1,5 @@
+{
+  "description": "Keep an independent tool or filter active until it is pressed again.",
+  "prompt": "Use a Tzen UI Toggle named {Label} to filter the visible list. Bind pressed to the filter and update it with onPressedChange. Keep its name stable and restore all results when toggled off.",
+  "fields": { "Label": "Starred" }
+}

@@ -1,0 +1,115 @@
+.ti-toggle.tzen-switch {margin-left:auto;font-size:13px}
+.ti-stage {
+  position: relative;
+}
+.ti-stage[data-inspecting="true"] * {
+  cursor: crosshair !important;
+}
+.ti-highlight {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #6294ee;
+  border-radius: 7px;
+  background: #4285ff0d;
+  pointer-events: none;
+  z-index: 5;
+}
+.ti-panel {
+  --ti: #1455be;
+  border: 1px solid #8884;
+  border-radius: 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  overflow: hidden;
+}
+[data-theme="Dark"] .ti-panel {
+  --ti: #99bcff;
+}
+.ti-head,
+.ti-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.ti-head {
+  flex-wrap: wrap;
+  background: #8881;
+}
+.ti-head select,
+.ti-panel button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  padding: 3px;
+  max-width: 100%;
+}
+.ti-head select {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.ti-panel button {
+  color: var(--ti);
+  text-align: left;
+}
+.ti-panel button:hover {
+  text-decoration: underline;
+}
+.ti-head button {
+  margin-left: auto;
+}
+.ti-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 2fr;
+  border-top: 1px solid #8882;
+  overflow-wrap: anywhere;
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+}
+.ti-row button {
+  display: block;
+}
+.ti-row button span {
+  color: var(--ti);
+  opacity: 0.85;
+}
+.ti-row i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #8886;
+  margin-right: 6px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+.ti-heading,
+.ti-note,
+.ti-panel [role="status"]:not(:empty) {
+  font: 500 12px/1.5 var(--tzen-font-family-body);
+  padding: 9px 16px;
+  opacity: 0.78;
+}
+.ti-body {
+  max-height: 310px;
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .ti-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ti-row > div {
+    grid-column: 1/-1;
+  }
+  .ti-heading span:last-child {
+    display: none;
+  }
+  .ti-toggle {
+    margin-left: 0;
+  }
+}
+
+.ti-row .tzen-button {height:auto;min-width:0}
+.ti-row .tzen-button-content {display:block;white-space:normal;overflow-wrap:anywhere;opacity:1}

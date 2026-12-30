@@ -1,0 +1,130 @@
+.mp {
+  --line: color-mix(in srgb, currentColor 13%, transparent);
+  --accent: #145bd7;
+  padding-bottom: 48px;
+  line-height: 1.5;
+}
+[data-theme="Dark"] .mp {
+  --accent: #8bbaff;
+}
+.mp h1,
+.mp h2 {
+  line-height: 1.12;
+}
+.mp p {
+  max-width: 70ch;
+}
+.mp .mp-demo {
+  padding: 18px 24px;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin: 26px 0 16px;
+}
+.mp-head,
+.mp-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mp-head h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+.mp section:not(.mp-demo) {
+  margin-top: 40px;
+}
+.mp-item,
+.mp-lane {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(204px, 1.15fr) 1fr 1.45fr;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.mp-lane {
+  grid-template-columns: 1fr 1.25fr 1.5fr;
+}
+.mp-demo .mp-head {
+  padding-bottom: 16px;
+}
+.mp-lane:last-child {
+  padding-bottom: 4px;
+}
+.mp-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.mp-item code,
+.mp-lane small {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.8;
+  background: none;
+  padding: 0;
+}
+.mp-item strong {
+  font-size: 16px;
+  margin-right: 6px;
+}
+.mp-preview svg {
+  color: var(--accent);
+  flex: none;
+}
+.mp-track {
+  background: var(--line);
+  height: 3px;
+  border-radius: 8px;
+  min-width: 50px;
+  flex: 1;
+  margin: 10px 6px;
+}
+.mp-track span {
+  display: block;
+  transition: transform var(--mp-duration) var(--mp-curve);
+}
+.mp-track span[data-active="true"] {
+  transform: translateX(100%);
+}
+.mp-track span:after {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -4.5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-track span {
+    transition: none;
+  }
+}
+@media (max-width: 1040px) {
+  .mp-item,
+  .mp-lane {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mp-item > span,
+  .mp-lane > span {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 540px) {
+  .mp-item,
+  .mp-lane {
+    grid-template-columns: 1fr;
+  }
+  .mp .mp-demo {
+    padding: 14px;
+  }
+  .mp-head {
+    flex-wrap: wrap;
+  }
+}

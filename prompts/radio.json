@@ -1,0 +1,8 @@
+{
+  "description": "Radio lets people choose one option from a short list.",
+  "prompt": "Create a Tzen UI RadioGroup called {Group} with options {Options}. Use one shared name and distinct values. Keep all labels visible, support arrow keys and change only the existing border color on focus.",
+  "fields": {
+    "Group": "Subscription plan",
+    "Options": "Standard, Plus, Pro"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "description": "Coordinate a set of related tools with one or more active options.",
+  "prompt": "Use a Tzen UI ToggleGroup named {Name} with variant {Variant}. Provide options with unique values and stable labels. Keep one alignment selected. Tab enters the group, arrows move focus and Space selects.",
+  "fields": { "Name": "Text alignment", "Variant": ["track", "pills", "bare"] }
+}

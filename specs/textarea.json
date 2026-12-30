@@ -1,0 +1,136 @@
+{
+  "id": "textarea",
+  "title": "Textarea",
+  "order": 80,
+  "category": "Forms and selection",
+  "inspector": "Form",
+  "api": {
+    "rows": "Initial line count",
+    "minHeight": "Minimum height in pixels",
+    "maxHeight": "Maximum height in pixels"
+  },
+  "accessibility": "Keep instructions outside the editable text.",
+  "interaction": "Enter inserts a newline. Resizing respects both height limits. Focus the invalid field. The border uses the accent while the label and message stay red. Leave the field to restore the error border if still invalid.",
+  "related": [
+    "input",
+    "field"
+  ],
+  "anatomy": [
+    [
+      "Container",
+      "Drag the bottom-right grip to resize between 72px and 288px. Set minHeight and maxHeight in pixels to change these limits.",
+      "root"
+    ],
+    [
+      "Value",
+      "Long lines wrap automatically. Press Enter to start a new line.",
+      "value"
+    ],
+    [
+      "Focus border",
+      "Focus changes only the existing border to the theme accent. Errors remain visible in the label and message.",
+      "focus"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Collect feedback, notes or descriptions that may span several lines."
+    ],
+    "When to avoid": [
+      "Use Input for a short value like an email address. Use a rich text editor for formatted content."
+    ]
+  },
+  "overview": "Collect multiple lines of text, such as a project brief. Drag the bottom corner to make room for a longer response.",
+  "states": [
+    "Default",
+    "Hover",
+    "Focus",
+    "Invalid",
+    "Invalid + Focus",
+    "Disabled",
+    "Read-only"
+  ],
+  "diagram": "form",
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "height": [],
+        "min-height": [
+          "--tzen-textarea-min-height"
+        ],
+        "max-height": [
+          "--tzen-textarea-max-height"
+        ]
+      },
+      "base": "input.root"
+    },
+    "value": {
+      "target": "self",
+      "properties": {
+        "font-size": [
+          "--tzen-input-font-size"
+        ],
+        "font-weight": [
+          "--tzen-input-font-weight"
+        ],
+        "color": [
+          "--tzen-field-text-rgb"
+        ],
+        "font-family": [
+          "--tzen-font-family-body"
+        ]
+      }
+    },
+    "placeholder": {
+      "target": "self",
+      "properties": {
+        "color": [
+          "--tzen-field-text-rgb",
+          "--tzen-input-placeholder-opacity"
+        ]
+      },
+      "pseudo": "::placeholder"
+    },
+    "focus": {
+      "target": "self",
+      "properties": {
+        "border-color": [
+          "--tzen-field-focus-rgb",
+          "--tzen-input-border-opacity-focus"
+        ]
+      },
+      "when": "focus"
+    }
+  },
+  "insights": [
+    {
+      "id": "space",
+      "question": "How much space should writing get?",
+      "fallback": "note",
+      "constraints": [
+        "Keep instructions outside the editable value and retain vertical resizing within bounds."
+      ],
+      "choices": [
+        {
+          "id": "note",
+          "label": "Short note",
+          "when": [
+            "short-note"
+          ],
+          "recommendation": "Start with a few lines for a short note.",
+          "reason": "A compact field leaves related controls in view. Let people expand it if the note grows."
+        },
+        {
+          "id": "brief",
+          "label": "Project brief",
+          "when": [
+            "long-form"
+          ],
+          "recommendation": "Show more lines when people need to review a draft.",
+          "reason": "Seeing earlier sentences reduces scrolling while editing. Leave space for the next action."
+        }
+      ]
+    }
+  ]
+}

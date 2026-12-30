@@ -1,0 +1,17 @@
+{
+  "description": "A toolbar groups common actions for the current selection or workspace. Separate related commands into groups and show which formatting options are active.",
+  "prompt": "Build a Tzen UI Toolbar for a {Context}. Set orientation to {Orientation} and surface to {Surface}. Include these commands: {Commands}. Use ToolbarGroup and ToolbarSeparator to group related actions. Give each ToolbarButton an accessible name, expose toggle states with aria-pressed, and disable unavailable actions.",
+  "fields": {
+    "Context": "rich text editor",
+    "Orientation": [
+      "horizontal",
+      "vertical"
+    ],
+    "Surface": [
+      "bare",
+      "soft",
+      "floated"
+    ],
+    "Commands": "Bold, Italic, Underline, Undo, Redo"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "tokens": {
+    "--tzen-radio-size": "var(--tzen-choice-size)",
+    "--tzen-radio-border-width": "var(--tzen-control-border-width)",
+    "--tzen-radio-border-opacity": "28%",
+    "--tzen-radio-border-opacity-hover": "54%",
+    "--tzen-radio-inset-shadow-opacity": "5%",
+    "--tzen-radio-background-color-checked": "var(--tzen-color-primary)",
+    "--tzen-radio-indicator-color": "var(--tzen-color-text-on-primary)",
+    "--tzen-radio-background-color": "var(--tzen-color-background-control)",
+    "--tzen-radio-error-border-color": "var(--tzen-color-border-error)",
+    "--tzen-radio-disabled-opacity": "var(--tzen-opacity-disabled)",
+    "--tzen-radio-transition-duration": "var(--tzen-duration-default)",
+    "--tzen-radio-press-scale": "94%",
+    "--tzen-radio-label-gap": "var(--tzen-choice-label-gap)",
+    "--tzen-radio-group-gap": "var(--tzen-choice-group-gap)",
+    "--tzen-radio-min-target-size": "28px",
+    "--tzen-radio-dot-size": "8px",
+    "--tzen-radio-dot-duration": "var(--tzen-duration-default)",
+    "--tzen-radio-description-gap": "2px"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "A button group keeps related actions together. Each button runs its own command. For a choice that stays selected, use a radio group or a toggle group.",
+  "prompt": "Create a Tzen UI ButtonGroup with orientation set to {Orientation} and aria-label set to \u201c{Group}\u201d. Add a Button for each of these labels in order: {Buttons}. On click, {Action}. Keep each button keyboard accessible and do not retain a selected state.",
+  "fields": {
+    "Orientation": [
+      "horizontal",
+      "vertical"
+    ],
+    "Group": "Jump forward",
+    "Buttons": "Day, Week, Month",
+    "Action": "advance the date by the selected interval and show the new date"
+  }
+}

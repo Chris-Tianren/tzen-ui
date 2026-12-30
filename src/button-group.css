@@ -1,0 +1,74 @@
+.tzen-button-group {
+  display: inline-flex;
+  vertical-align: middle;
+  background: var(--tzen-button-group-background-color);
+  border-radius: var(--tzen-button-border-radius);
+}
+.tzen-button-group[data-orientation="vertical"] {
+  flex-direction: column;
+}
+.tzen-button-group > .tzen-button {
+  border: var(--tzen-button-border-width) solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tzen-button-group-text-color);
+  box-shadow: none;
+  text-decoration: none;
+  transition:
+    color var(--tzen-button-transition-duration) var(--tzen-ease-in-out),
+    transform var(--tzen-button-transition-duration) var(--tzen-ease-out);
+}
+.tzen-button-group > .tzen-button:not([data-icon-only="true"]) {
+  padding-inline: max(0px, calc(var(--tzen-button-padding-inline) - var(--tzen-button-border-width)));
+}
+.tzen-button-group[data-orientation="horizontal"] > .tzen-button:first-of-type {
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+.tzen-button-group[data-orientation="horizontal"] > .tzen-button:last-of-type {
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.tzen-button-group[data-orientation="vertical"] > .tzen-button:first-of-type {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.tzen-button-group[data-orientation="vertical"] > .tzen-button:last-of-type {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.tzen-button-group > .tzen-button + .tzen-button::before {
+  content: "";
+  position: absolute;
+  background: var(--tzen-button-group-divider-color);
+  inset-inline-start: calc(var(--tzen-button-group-divider-width) / -2 - var(--tzen-button-border-width));
+  top: 18%;
+  width: var(--tzen-button-group-divider-width);
+  height: 64%;
+}
+.tzen-button-group[data-orientation="vertical"]
+  > .tzen-button
+  + .tzen-button::before {
+  top: calc(var(--tzen-button-group-divider-width) / -2 - var(--tzen-button-border-width));
+  inset-inline-start: 18%;
+  width: 64%;
+  height: var(--tzen-button-group-divider-width);
+}
+.tzen-button-group > .tzen-button:focus-visible {
+  z-index: 2;
+}
+.tzen-button-group > .tzen-button:not([data-disabled]):hover {
+  color: var(--tzen-button-group-text-color-active);
+}
+.tzen-button-group > .tzen-button:not([data-disabled]):active {
+  color: var(--tzen-button-group-text-color-active);
+  background: var(--tzen-button-group-background-color-pressed);
+  box-shadow: var(--tzen-button-group-box-shadow-pressed);
+  z-index: 1;
+}
+.tzen-button-group > .tzen-button:not([data-disabled]):active::before,
+.tzen-button-group
+  > .tzen-button:not([data-disabled]):active
+  + .tzen-button::before {
+  opacity: 0;
+}

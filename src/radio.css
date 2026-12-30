@@ -1,0 +1,35 @@
+.tzen-radios {
+  display: grid;
+  gap: var(--tzen-radio-group-gap);
+  align-content: center;
+}
+.tzen-radio {
+  --tzen-checkbox-border-radius: 50%;
+}
+.tzen-radio [data-tzen-part="copy"] {
+  display: grid;
+  gap: var(--tzen-radio-description-gap);
+  margin-inline-end: auto;
+  padding-block: 4px;
+}
+.tzen-radio small {
+  font-size: 12px;
+  color: rgb(var(--tzen-choice-foreground-rgb) / 68%);
+}
+.tzen-radio .cb-box::after {
+  content: "";
+  width: min(var(--tzen-radio-dot-size), 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tzen-radio-indicator-color);
+  transform: scale(0);
+  transition: transform var(--tzen-radio-dot-duration) var(--tzen-ease-out);
+}
+.tzen-radio input:checked + .cb-box::after {
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzen-radio .cb-box::after {
+    transition: none;
+  }
+}

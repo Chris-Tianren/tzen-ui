@@ -1,0 +1,27 @@
+{
+  "duration": {
+    "instant": "Show the result immediately during direct manipulation or when motion is reduced.",
+    "quick": "Acknowledge a press or clear an outgoing icon.",
+    "default": "Start here for everyday changes such as focus, selection and switching.",
+    "gentle": "Give a short sequence, such as drawing a check mark, time to read.",
+    "slow": "Try this for a larger shift in layout. Check that repeated use still feels responsive."
+  },
+  "ease": {
+    "linear": "Keep the pace constant for a repeating spinner.",
+    "in": "Accelerate away as an outgoing icon disappears.",
+    "out": "Respond early and settle softly as a thumb slides or a button releases.",
+    "in-out": "Blend between stable states, such as two border or background colors.",
+    "expressive": "Try a pronounced start and a long settle for a rare highlight. Use sparingly."
+  },
+  "guidance": [
+    "Keep component defaults for routine tasks. In our control comparisons, 150, 160 and 180 ms felt close enough to share one Default.",
+    "Choose a duration for the change, then a curve for each property. A control can change color and position together.",
+    "Respect reduced motion. Skip nonessential movement and keep the final state visible. A confirmation’s reading time is independent of its animation."
+  ],
+  "examples": [
+    {"part":"Switch track","duration":"default","ease":"in-out","why":"The fill blends between two steady colors."},
+    {"part":"Switch thumb","duration":"default","ease":"out","why":"Early movement makes the tap feel acknowledged."},
+    {"part":"Button press","duration":"quick","ease":"out","why":"The button should respond while the finger is still down."},
+    {"part":"Checkbox stroke","duration":"gentle","ease":"out","why":"The fill confirms selection first. The stroke can take a little longer to finish."}
+  ]
+}

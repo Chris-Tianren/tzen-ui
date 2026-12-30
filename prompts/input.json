@@ -1,0 +1,17 @@
+{
+  "description": "An input collects a single line of text, such as a name or email address. Keep the label visible, use the placeholder for an example, and explain how to fix errors.",
+  "prompt": "Pair a Tzen UI Input with a Label reading “{Label}”. Set type to {Type} and placeholder to “{Placeholder}”. On focus, change only the existing border color to the theme accent without adding an outer ring. On validation failure, preserve the value, set aria-invalid, and use aria-describedby to associate this message: “{Error}” Keep the error label and message visible while the focused field uses its accent border.",
+  "fields": {
+    "Label": "Work email",
+    "Type": [
+      "email",
+      "text",
+      "tel",
+      "url",
+      "password",
+      "search"
+    ],
+    "Placeholder": "name@example.com",
+    "Error": "Enter a complete email address, such as name@example.com."
+  }
+}

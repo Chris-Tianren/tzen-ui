@@ -1,0 +1,206 @@
+{
+  "id": "toggle-group",
+  "title": "Toggle Group",
+  "order": 130,
+  "category": "Forms and selection",
+  "source": "toggle-group.json",
+  "inspector": "ToggleGroup",
+  "overview": "Keep related tools together. Choose an alignment, then change the style to compare Track, Pills and Bare.",
+  "interaction": "Tab into the group. Use Left or Right to move focus, Home or End to jump, then Space or Enter to select. Keyboard focus stays visible. A pointer press tints the existing border at 30% opacity until release.",
+  "accessibility": "Give the group an aria-label. Use a stable label for every option, including icons. Each button exposes aria-pressed.",
+  "related": [
+    "toggle",
+    "button-group",
+    "toolbar",
+    "radio"
+  ],
+  "variants": [
+    "track",
+    "pills",
+    "bare"
+  ],
+  "states": [
+    "Off",
+    "On",
+    "Hover",
+    "Pressed",
+    "Focus",
+    "Disabled"
+  ],
+  "api": {
+    "options": "Array of { value, label, icon?, iconOnly? }. Use unique string values.",
+    "variant": "track (default), pills or bare",
+    "multiple": "Allow independent selections. Defaults to false. In single mode, pressing the selected item keeps it selected.",
+    "value": "Controlled array of selected values, including in single mode.",
+    "defaultValue": "Initial selection for uncontrolled use. Pass one value to start with a selected alignment.",
+    "onValueChange": "Receives the next string array.",
+    "disabled": "Disable every option."
+  },
+  "anatomy": [
+    [
+      "Track",
+      "The outer corners follow the group radius. Shared edges stay square, with no gap or inset.",
+      "root"
+    ],
+    [
+      "Option",
+      "Each option keeps its own focus border and activation target.",
+      "item"
+    ],
+    [
+      "Selection",
+      "The pressed surface from Button Group stays raised while the option is on. Adjacent dividers disappear.",
+      "selection"
+    ]
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "background-color": [
+          "--tzen-toggle-group-track"
+        ],
+        "border-radius": [
+          "--tzen-toggle-radius"
+        ],
+        "gap": [],
+        "padding": []
+      },
+      "states": {
+        "pills": {
+          "gap": [
+            "--tzen-toggle-group-gap"
+          ],
+          "padding": [
+            "--tzen-toggle-group-inset"
+          ],
+          "background-color": [],
+          "border-radius": []
+        },
+        "bare": {
+          "gap": [
+            "--tzen-toggle-group-gap"
+          ],
+          "padding": [
+            "--tzen-toggle-group-inset"
+          ],
+          "background-color": [],
+          "border-radius": []
+        }
+      }
+    },
+    "item": {
+      "target": "self",
+      "selector": ":scope > .tzen-toggle",
+      "properties": {
+        "height": [
+          "--tzen-toggle-height"
+        ],
+        "padding-inline": [
+          "--tzen-toggle-group-padding"
+        ],
+        "border-width": [
+          "--tzen-toggle-border-width"
+        ],
+        "transition-timing-function": ["--tzen-ease-in-out", "--tzen-ease-out"],
+        "transition-duration": [
+          "--tzen-toggle-duration"
+        ]
+      },
+      "states": {
+        "disabled": {
+          "opacity": [
+            "--tzen-toggle-disabled-opacity"
+          ]
+        },
+        "focus-visible": {
+          "border-color": [
+            "--tzen-toggle-theme"
+          ]
+        },
+        "pointer-press": {
+          "border-color": [
+            "--tzen-toggle-theme",
+            "--tzen-toggle-group-press-opacity"
+          ]
+        }
+      }
+    },
+    "selection": {
+      "target": "self",
+      "selector": ":scope > [aria-pressed=true]",
+      "properties": {
+        "background-color": [
+          "--tzen-toggle-group-selection"
+        ],
+        "box-shadow": [
+          "--tzen-toggle-group-shadow"
+        ],
+        "color": [
+          "--tzen-button-group-text-color-active"
+        ]
+      },
+      "states": {
+        "bare": {
+          "background-color": [
+            "--tzen-toggle-theme",
+            "--tzen-toggle-selected-tint"
+          ],
+          "box-shadow": [],
+          "color": [
+            "--tzen-toggle-theme"
+          ]
+        },
+        "pills": {
+          "background-color": [
+            "--tzen-toggle-theme"
+          ],
+          "box-shadow": [],
+          "color": [
+            "--tzen-toggle-paper"
+          ]
+        }
+      }
+    }
+  },
+  "usage": {
+    "When to use": [
+      "Use Track for adjacent tools, Pills for prominent filters and Bare for lightweight controls.",
+      "Choose single selection for alignment. Enable multiple when styles can combine."
+    ],
+    "When to avoid": [
+      "Use Button Group for commands that finish after one press.",
+      "Use Radio for mutually exclusive form values."
+    ]
+  },
+  "insights": [
+    {
+      "id": "combine",
+      "question": "Can two options apply at once?",
+      "fallback": "single",
+      "constraints": [
+        "Keep one Tab stop and give each option a stable name."
+      ],
+      "choices": [
+        {
+          "id": "single",
+          "label": "Alignment",
+          "when": [
+            "alignment"
+          ],
+          "recommendation": "Keep one alignment active.",
+          "reason": "Centering a line replaces left alignment. The raised surface shows which choice remains in effect."
+        },
+        {
+          "id": "multiple",
+          "label": "Formatting",
+          "when": [
+            "formatting"
+          ],
+          "recommendation": "Allow several styles to stay active together.",
+          "reason": "Adding italic to bold text should preserve its weight. Each raised option represents one effect."
+        }
+      ]
+    }
+  ]
+}

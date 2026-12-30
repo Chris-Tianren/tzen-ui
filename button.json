@@ -1,0 +1,85 @@
+{
+  "tokens": {
+    "--tzen-button-height": "var(--tzen-control-height)",
+    "--tzen-button-border-radius": "var(--tzen-control-border-radius)",
+    "--tzen-button-padding-inline": "var(--tzen-control-padding-inline)",
+    "--tzen-button-content-gap": "var(--tzen-control-gap)",
+    "--tzen-button-font-size": "var(--tzen-control-font-size)",
+    "--tzen-button-font-weight": "var(--tzen-text-weight-medium)",
+    "--tzen-button-border-width": "var(--tzen-control-border-width)",
+    "--tzen-button-transition-duration": "var(--tzen-duration-default)",
+    "--tzen-button-press-translate-y": "0.5px",
+    "--tzen-button-press-scale": "var(--tzen-action-press-scale)",
+    "--tzen-button-primary-color": "var(--tzen-color-primary)"
+  },
+  "variants": {
+    "default": {
+      "--tzen-button-background-color": "var(--tzen-color-text-primary)",
+      "--tzen-button-text-color": "var(--tzen-color-text-on-primary)"
+    },
+    "primary": {
+      "--tzen-button-background-color": "var(--tzen-button-primary-color)",
+      "--tzen-button-text-color": "var(--tzen-color-text-on-primary)"
+    },
+    "secondary": {
+      "--tzen-button-background-color": "var(--tzen-color-background-secondary)"
+    },
+    "outline": {
+      "--tzen-button-border-color": "var(--tzen-color-border-subtle)"
+    },
+    "quiet": {},
+    "floated": {
+      "--tzen-button-background-color": "var(--tzen-color-background-control)",
+      "--tzen-button-box-shadow": "0 1px 2px #10152420,0 3px 8px #1015240d"
+    },
+    "link": {
+      "--tzen-button-text-color": "var(--tzen-button-primary-color)"
+    },
+    "danger": {
+      "--tzen-button-background-color": "var(--tzen-color-background-danger)",
+      "--tzen-button-text-color": "var(--tzen-color-text-danger)"
+    }
+  },
+  "anatomy": [
+    [
+      "Container",
+      "Defines the hit area and focus outline. Medium buttons are 32px tall with an 8px corner radius.",
+      "root"
+    ],
+    [
+      "Leading icon",
+      "An optional visual cue. Give icon-only buttons an accessible name, such as Add task.",
+      "icon"
+    ],
+    [
+      "Label",
+      "Start with a verb that names the outcome. Use Save draft when Save could mean several things.",
+      "content"
+    ],
+    [
+      "Progress indicator",
+      "Replaces the visible content while the action runs. The label stays available to assistive technology and the button keeps its width.",
+      "spinner"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Save a draft, add a task or submit a form. Set type=\"submit\" for form submission.",
+      "Open a dialog or reveal more options. Use one primary action per decision."
+    ],
+    "When to avoid": [
+      "For a destination, use a link. The Link variant still performs an action.",
+      "For a persistent setting, use a switch. For one choice among several, use radio buttons."
+    ]
+  },
+  "guidance": {
+    "default": "Use for a prominent neutral action.",
+    "primary": "Highlight the main decision in a view.",
+    "secondary": "Offer a supporting action with a subtle fill.",
+    "outline": "Separate equal choices with a visible edge.",
+    "quiet": "Keep repeated toolbar actions low emphasis.",
+    "floated": "Lift a control above a surface with a shadow. Its position follows the layout.",
+    "link": "Place a lightweight action next to prose.",
+    "danger": "Signal an action that can cause loss, such as deleting a project."
+  }
+}

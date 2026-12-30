@@ -1,0 +1,43 @@
+{
+  "tokens": {
+    "--tzen-toolbar-hover-tint": "6%",
+    "--tzen-toolbar-selected-tint": "12%",
+    "--tzen-toolbar-padding": "4px",
+    "--tzen-toolbar-border-radius": "12px",
+    "--tzen-toolbar-item-gap": "2px",
+    "--tzen-toolbar-group-gap": "var(--tzen-control-gap)",
+    "--tzen-toolbar-separator-length": "16px"
+  },
+  "anatomy": [
+    [
+      "Container",
+      "The toolbar provides one keyboard entry point. Choose a bare, soft or floated surface.",
+      "root"
+    ],
+    [
+      "Quiet button",
+      "Hover adds 6% tint. Active tools keep 12% after release and reach 18% on hover. Keyboard focus colors the existing border.",
+      "button"
+    ],
+    [
+      "Separator",
+      "A short line separates formatting controls from history commands.",
+      "separator"
+    ],
+    [
+      "History group",
+      "Undo and Redo start disabled. Each becomes available when there is an edit to undo or restore.",
+      "group"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Keep related tools close to the text, canvas or selection they affect.",
+      "Group tools by purpose. Give each icon a short accessible name and expose toggle state with aria-pressed."
+    ],
+    "When to avoid": [
+      "Use Button Group for a short run of joined actions.",
+      "Keep the main action visible outside the toolbar. Use a menu for infrequent commands."
+    ]
+  }
+}

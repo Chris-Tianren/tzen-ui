@@ -1,0 +1,59 @@
+.tzen-toolbar,
+.tzen-toolbar [role="group"] {
+  display: inline-flex;
+  align-items: center;
+}
+.tzen-toolbar {
+  padding: var(--tzen-toolbar-padding);
+  gap: var(--tzen-toolbar-group-gap);
+  border-radius: var(--tzen-toolbar-border-radius);
+  vertical-align: middle;
+}
+.tzen-toolbar [role="group"] {
+  gap: var(--tzen-toolbar-item-gap);
+}
+.tzen-toolbar[data-surface="soft"] {
+  background: #e9ecf1;
+}
+.tzen-toolbar[data-surface="floated"] {
+  background: white;
+  box-shadow:
+    0 1px 3px #1112,
+    0 4px 10px #1517260c;
+}
+.tzen-toolbar [role="separator"] {
+  width: var(--tzen-button-group-divider-width);
+  height: var(--tzen-toolbar-separator-length);
+  background: var(--tzen-button-group-divider-color);
+}
+.tzen-toolbar[data-orientation="vertical"],
+.tzen-toolbar[data-orientation="vertical"] [role="group"] {
+  flex-direction: column;
+}
+.tzen-toolbar[data-orientation="vertical"] [role="separator"] {
+  width: var(--tzen-toolbar-separator-length);
+  height: var(--tzen-button-group-divider-width);
+}
+.tzen-toolbar .tzen-button[aria-pressed="true"] {
+  background-color: color-mix(
+    in srgb,
+    currentColor var(--tzen-toolbar-selected-tint),
+    transparent
+  );
+}
+.tzen-toolbar .tzen-button:enabled:not([data-disabled]):hover {
+  background-color: color-mix(
+    in srgb,
+    currentColor var(--tzen-toolbar-hover-tint),
+    transparent
+  );
+}
+.tzen-toolbar
+  .tzen-button[aria-pressed="true"]:enabled:not([data-disabled]):hover {
+  background-color: color-mix(
+    in srgb,
+    currentColor
+      calc(var(--tzen-toolbar-selected-tint) + var(--tzen-toolbar-hover-tint)),
+    transparent
+  );
+}

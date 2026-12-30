@@ -1,0 +1,24 @@
+{
+  "description": "A button starts an action. Use a short verb phrase that tells people what will happen. For actions that take time, show progress and prevent duplicate requests.",
+  "prompt": "Add a Tzen UI Button labeled \u201c{Label}\u201d to the {Location}. When clicked, {Action}. Set variant to {Variant} and size to {Size}. For async actions, set loading while the request is pending. On failure, keep the user\u2019s input and offer a retry.",
+  "fields": {
+    "Label": "New task",
+    "Location": "task list header",
+    "Action": "open the new task form",
+    "Variant": [
+      "primary",
+      "default",
+      "secondary",
+      "outline",
+      "quiet",
+      "floated",
+      "link",
+      "danger"
+    ],
+    "Size": [
+      "md",
+      "sm",
+      "lg"
+    ]
+  }
+}

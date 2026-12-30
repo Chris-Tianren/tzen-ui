@@ -1,0 +1,26 @@
+{
+  "tokens": {
+    "--tzen-checkbox-size": "var(--tzen-choice-size)",
+    "--tzen-checkbox-border-radius": "4px",
+    "--tzen-checkbox-border-width": "var(--tzen-control-border-width)",
+    "--tzen-checkbox-indicator-size": "14px",
+    "--tzen-checkbox-stroke-width": 2.6,
+    "--tzen-checkbox-dash-width": "9px",
+    "--tzen-checkbox-border-opacity": "28%",
+    "--tzen-checkbox-border-opacity-hover": "54%",
+    "--tzen-checkbox-inset-shadow-opacity": "5%",
+    "--tzen-checkbox-background-color-checked": "var(--tzen-color-primary)",
+    "--tzen-checkbox-indicator-color": "var(--tzen-color-text-on-primary)",
+    "--tzen-checkbox-mixed-fill-opacity": "20%",
+    "--tzen-checkbox-background-color": "var(--tzen-color-background-control)",
+    "--tzen-checkbox-error-border-color": "var(--tzen-color-border-error)",
+    "--tzen-checkbox-disabled-opacity": "var(--tzen-opacity-disabled)",
+    "--tzen-checkbox-transition-duration": "var(--tzen-duration-default)",
+    "--tzen-checkbox-draw-duration": "var(--tzen-duration-gentle)",
+    "--tzen-checkbox-press-scale": "94%",
+    "--tzen-checkbox-label-gap": "var(--tzen-choice-label-gap)",
+    "--tzen-checkbox-group-gap": "var(--tzen-choice-group-gap)",
+    "--tzen-checkbox-child-indent": "24px",
+    "--tzen-checkbox-min-target-size": "28px"
+  }
+}

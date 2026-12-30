@@ -1,0 +1,144 @@
+{
+  "id": "button-group",
+  "title": "Button Group",
+  "order": 20,
+  "category": "Actions",
+  "inspector": "Group",
+  "api": {
+    "orientation": "horizontal or vertical"
+  },
+  "accessibility": "Give the group an accessible name.",
+  "interaction": "Tab reaches each enabled action independently. Pointer presses show a 30% accent border until release. Keyboard focus uses the full accent inside the same boundary.",
+  "related": [
+    "button",
+    "toolbar"
+  ],
+  "source": "button-group.json",
+  "overview": "Bring related actions together in a single row or column.",
+  "states": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Keyboard focus",
+    "Disabled"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "background-color": [
+          "--tzen-button-group-background-color"
+        ],
+        "border-radius": [
+          "--tzen-button-border-radius"
+        ]
+      }
+    },
+    "action": {
+      "target": "self",
+      "properties": {
+        "color": [
+          "--tzen-button-group-text-color"
+        ],
+        "transition-timing-function": ["--tzen-ease-in-out", "--tzen-ease-out"],
+        "transition-duration": [
+          "--tzen-button-transition-duration"
+        ],
+        "border-width": [
+          "--tzen-button-border-width"
+        ],
+        "border-color": []
+      },
+      "selector": ":scope > [data-tzen-component=\"button\"]",
+      "states": {
+        "hover": {
+          "color": [
+            "--tzen-button-group-text-color-active"
+          ]
+        },
+        "focus-visible": {
+          "border-color": [
+            "--tzen-action-focus"
+          ]
+        },
+        "pointer-press": {
+          "border-color": [
+            "--tzen-action-focus",
+            "--tzen-action-press-opacity"
+          ]
+        }
+      }
+    },
+    "divider": {
+      "target": "self",
+      "properties": {
+        "width": [
+          "--tzen-button-group-divider-width"
+        ],
+        "background-color": [
+          "--tzen-button-group-divider-color"
+        ]
+      },
+      "selector": ":scope > [data-tzen-component=\"button\"] + [data-tzen-component=\"button\"]",
+      "pseudo": "::before",
+      "states": {
+        "vertical": {
+          "height": [
+            "--tzen-button-group-divider-width"
+          ],
+          "width": []
+        }
+      }
+    },
+    "pressed": {
+      "target": "self",
+      "properties": {
+        "background-color": [
+          "--tzen-button-group-background-color-pressed"
+        ],
+        "box-shadow": [
+          "--tzen-button-group-box-shadow-pressed"
+        ],
+        "color": [
+          "--tzen-button-group-text-color-active"
+        ]
+      },
+      "selector": ":scope > [data-tzen-component=\"button\"]",
+      "when": "active",
+      "states": {
+        "pointer-press": {
+          "border-color": [
+            "--tzen-action-focus",
+            "--tzen-action-press-opacity"
+          ]
+        }
+      }
+    }
+  },
+  "insights": [
+    {
+      "id": "seams",
+      "question": "Why soften the dividers on press?",
+      "fallback": "joined",
+      "constraints": [
+        "Keep each command independently reachable by Tab and give the group a name."
+      ],
+      "choices": [
+        {
+          "id": "joined",
+          "label": "Zoom",
+          "when": [
+            "related-commands"
+          ],
+          "recommendation": "Join commands that adjust the same value. Hold the middle button to see its edges.",
+          "reason": "Fading both adjacent dividers lets the pressed surface define its own boundary."
+        }
+      ]
+    }
+  ]
+}

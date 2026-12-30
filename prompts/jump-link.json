@@ -1,0 +1,17 @@
+{
+  "description": "A jump link takes readers to another page, a section, or an external site. Name the destination so people know where the link leads.",
+  "prompt": "Create a Tzen UI JumpLink labeled \u201c{Label}\u201d with href set to {URL}. Set external to {External} and indicator to {Indicator}. Keep the keyboard focus indicator visible. If the link opens a new tab, let readers know.",
+  "fields": {
+    "Label": "Browse Hugeicons",
+    "URL": "https://hugeicons.com/",
+    "External": [
+      "true",
+      "false"
+    ],
+    "Indicator": [
+      "arrow",
+      "square",
+      "none"
+    ]
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "id": "checkbox",
+  "title": "Checkbox",
+  "order": 100,
+  "category": "Forms and selection",
+  "inspector": "Checkbox",
+  "source": "checkbox.json",
+  "overview": "Choose any number of options. Toggle Email notifications to select or clear the group.",
+  "anatomy": [
+    [
+      "Box",
+      "The existing border changes color on focus.",
+      "box"
+    ],
+    [
+      "Indicator",
+      "A check marks a selected option. A dash means some children are selected.",
+      "indicator"
+    ],
+    [
+      "Label",
+      "Click anywhere on the label to toggle the option.",
+      "root"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Collect independent preferences or a single confirmation."
+    ],
+    "When to avoid": [
+      "Use radio buttons for mutually exclusive options."
+    ]
+  },
+  "api": {
+    "children": "Visible label",
+    "checked": "Controlled selection",
+    "defaultChecked": "Initial selection",
+    "indeterminate": "Show a mixed state derived from the children",
+    "onChange": "Read event.target.checked",
+    "disabled": "Prevent interaction",
+    "CheckboxGroup": "Name the group with aria-label. Use data-parent for an indented list."
+  },
+  "states": [
+    "Unchecked",
+    "Checked",
+    "Mixed",
+    "Hover",
+    "Focus",
+    "Disabled",
+    "Invalid"
+  ],
+  "interaction": "Press Space to toggle a focused checkbox. Selecting the mixed parent selects all options.",
+  "accessibility": "Give each option a visible name and each group an accessible name. Focus changes only the existing border color.",
+  "related": [
+    "label",
+    "field"
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "gap": [
+          "--tzen-checkbox-label-gap"
+        ],
+        "min-height": [
+          "--tzen-checkbox-min-target-size"
+        ],
+        "padding-inline": [
+          "--tzen-checkbox-min-target-size",
+          "--tzen-checkbox-size"
+        ],
+        "font-family": [
+          "--tzen-font-family-body"
+        ]
+      },
+      "states": {
+        "disabled": {
+          "opacity": [
+            "--tzen-checkbox-disabled-opacity"
+          ]
+        }
+      }
+    },
+    "control": {
+      "target": "control",
+      "properties": {}
+    },
+    "group": {
+      "target": "group",
+      "properties": {
+        "gap": [
+          "--tzen-checkbox-group-gap"
+        ]
+      }
+    },
+    "child": {
+      "target": "group",
+      "properties": {
+        "margin-inline-start": [
+          "--tzen-checkbox-child-indent"
+        ]
+      },
+      "selector": ":scope[data-parent] > label ~ label"
+    },
+    "box": {
+      "target": "box",
+      "properties": {
+        "width": [
+          "--tzen-checkbox-size"
+        ],
+        "height": [
+          "--tzen-checkbox-size"
+        ],
+        "border-width": [
+          "--tzen-checkbox-border-width"
+        ],
+        "border-radius": [
+          "--tzen-checkbox-border-radius"
+        ],
+        "border-color": [
+          "--tzen-choice-foreground-rgb",
+          "--tzen-checkbox-border-opacity"
+        ],
+        "background-color": [
+          "--tzen-checkbox-background-color",
+          "--tzen-choice-background-color"
+        ],
+        "box-shadow": [
+          "--tzen-checkbox-inset-shadow-opacity"
+        ],
+        "transition-timing-function": ["--tzen-ease-in-out", "--tzen-ease-out"],
+        "transition-duration": [
+          "--tzen-checkbox-transition-duration"
+        ]
+      },
+      "states": {
+        "hover": {
+          "border-color": [
+            "--tzen-choice-foreground-rgb",
+            "--tzen-checkbox-border-opacity-hover"
+          ]
+        },
+        "checked": {
+          "background-color": [
+            "--tzen-checkbox-background-color-checked"
+          ],
+          "border-color": [
+            "--tzen-checkbox-background-color-checked"
+          ],
+          "box-shadow": []
+        },
+        "mixed": {
+          "background-color": [
+            "--tzen-checkbox-background-color-checked",
+            "--tzen-checkbox-mixed-fill-opacity",
+            "--tzen-choice-background-color"
+          ]
+        },
+        "invalid": {
+          "border-color": [
+            "--tzen-checkbox-error-border-color"
+          ]
+        },
+        "active": {
+          "transform": [
+            "--tzen-checkbox-press-scale"
+          ]
+        },
+        "focus": {
+          "border-color": [
+            "--tzen-field-focus-rgb",
+            "--tzen-input-border-opacity-focus"
+          ]
+        },
+        "checked-focus": {
+          "border-color": [
+            "--tzen-field-focus-rgb"
+          ]
+        }
+      }
+    },
+    "indicator": {
+      "target": "box",
+      "properties": {
+        "width": [
+          "--tzen-checkbox-indicator-size",
+          "--tzen-checkbox-size"
+        ],
+        "height": [
+          "--tzen-checkbox-indicator-size",
+          "--tzen-checkbox-size"
+        ],
+        "stroke-width": [
+          "--tzen-checkbox-stroke-width"
+        ],
+        "color": [
+          "--tzen-checkbox-indicator-color"
+        ]
+      },
+      "selector": "svg"
+    },
+    "draw": {
+      "target": "box",
+      "properties": {
+        "animation-timing-function": ["--tzen-ease-out"],
+        "animation-duration": [
+          "--tzen-checkbox-draw-duration"
+        ]
+      },
+      "selector": "svg path"
+    },
+    "dash": {
+      "target": "dash",
+      "properties": {
+        "width": [
+          "--tzen-checkbox-dash-width"
+        ],
+        "height": [
+          "--tzen-checkbox-stroke-width"
+        ]
+      }
+    }
+  },
+  "insights": [
+    {
+      "id": "partial",
+      "question": "What does the dash mean?",
+      "fallback": "summary",
+      "constraints": [
+        "Derive the parent from its children. Never submit a mixed state as an independent choice."
+      ],
+      "choices": [
+        {
+          "id": "summary",
+          "label": "Select all",
+          "when": [
+            "bulk-selection"
+          ],
+          "recommendation": "Use a dash when only some items are selected.",
+          "reason": "It summarizes the group without implying every item is on. Toggle a child, then the parent."
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "question": "Can you track focus after selection?",
+      "fallback": "contrast",
+      "constraints": [
+        "Change only the existing border color on focus. Keep dimensions and shadow unchanged."
+      ],
+      "choices": [
+        {
+          "id": "contrast",
+          "label": "Focus",
+          "when": [
+            "keyboard"
+          ],
+          "recommendation": "Use a contrasting shade of the accent on a filled box.",
+          "reason": "Tab between the options. A border matching the fill would hide the current keyboard position."
+        }
+      ]
+    }
+  ]
+}

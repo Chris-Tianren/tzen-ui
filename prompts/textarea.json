@@ -1,0 +1,11 @@
+{
+  "description": "A textarea accepts multiple lines of text, such as a project brief or feedback. Drag the bottom-right grip to resize it. Once the field reaches its maximum height, longer content scrolls inside it.",
+  "prompt": "Pair a Tzen UI Textarea with a Label reading “{Label}”. Set the placeholder to “{Placeholder}”. Start with {Rows} rows. Set minHeight to {Minimum height}px and maxHeight to {Maximum height}px. Allow vertical resizing and keep the two diagonal lines of the resize grip visible. On focus, change only the existing border to the theme accent without adding an outer ring. For overflow, show only the scrollbar thumb on a transparent track and preserve the rounded corners. Keep the error label and message visible while the focused field uses its accent border.",
+  "fields": {
+    "Label": "Project brief",
+    "Placeholder": "Describe your project…",
+    "Rows": 3,
+    "Minimum height": 72,
+    "Maximum height": 288
+  }
+}

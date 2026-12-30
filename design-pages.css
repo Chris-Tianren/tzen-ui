@@ -1,0 +1,125 @@
+.design-page {
+  line-height: 1.6;
+  padding-bottom: 60px;
+  --edge: 1px solid #8884;
+  --wash: color-mix(in srgb, currentColor 4%, transparent);
+}
+.design-page h1 {
+  line-height: 1.12;
+}
+.design-page h2 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  margin: 36px 0 10px;
+}
+.design-page p {
+  max-width: 68ch;
+}
+.design-page h1 + p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.design-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+.design-links a,
+.design-stage {
+  display: grid;
+  gap: 16px;
+  border: var(--edge);
+  border-radius: 16px;
+  padding: 22px;
+  color: inherit;
+  text-decoration: none;
+}
+.design-links a:hover,
+.design-stage {
+  background: var(--wash);
+}
+.design-links span {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.design-stage {
+  margin: 18px 0;
+  justify-items: start;
+}
+.design-row,
+.design-file,
+.design-sample div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.design-file,
+.design-sample div {
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: var(--edge);
+  font-size: 14px;
+}
+.design-sample {
+  width: 100%;
+}
+.design-sample b {
+  font-weight: 500;
+}
+.design-stage p {
+  margin: 0;
+}
+.design-stage label {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 360px);
+  font-size: 14px;
+}
+.design-stage .tzen-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.design-page code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (max-width: 465px) {
+  .site .global-header .brand span span {
+    display: none;
+  }
+  .site .global-header,
+  .site .global-header nav {
+    gap: 10px;
+  }
+  .site .global-header {
+    padding: 0 6px;
+  }
+  .site .global-header nav .tzen-jump {
+    font-size: 13px;
+  }
+  .design-page h1 {
+    font-size: 36px;
+  }
+  .design-stage {
+    padding: 16px;
+  }
+}
+.design-links .tzen-jump > [data-tzen-part=label]{display:grid;gap:16px;font-size:15px;opacity:1}
+.design-links .tzen-jump{justify-content:stretch}
+.intro-example {
+  width: min(100%, 360px);
+  min-width: 0;
+}
+#intro-hint {
+  margin-top: 6px;
+  font-size: 13px;
+}
+#intro-email[aria-invalid="true"] + #intro-hint {
+  color: #b42a2a;
+}
+[data-theme="Dark"] #intro-email[aria-invalid="true"] + #intro-hint {
+  color: #ff9090;
+}

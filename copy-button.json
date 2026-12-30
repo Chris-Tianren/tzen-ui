@@ -1,0 +1,34 @@
+{
+  "anatomy": [
+    [
+      "Hit area",
+      "The medium button is 32px tall. The same target stays in place throughout the interaction.",
+      "root"
+    ],
+    [
+      "Copy icon",
+      "A 16px outlined icon identifies the action. Use the icon alone where the nearby content makes its purpose clear.",
+      "icon"
+    ],
+    [
+      "Label",
+      "Name the value when several actions appear together. Both labels share one cell so the button keeps its width.",
+      "idle"
+    ],
+    [
+      "Confirmation mark",
+      "A green stroke draws from left to right after the clipboard write succeeds. The label confirms the result in words.",
+      "check"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Place Copy next to a link, code snippet or reference number people need elsewhere.",
+      "Use a specific label such as Copy invite link when multiple values are visible."
+    ],
+    "When to avoid": [
+      "Use Share when people need to choose a recipient or channel.",
+      "Use Download for a file. Keep long text selectable so people can copy just one part."
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+.tzen-toggle {
+  --tzen-toggle-theme: var(--tzen-toggle-accent);
+  --tzen-toggle-ink: #20232b;
+  --tzen-toggle-paper: white;
+  --tzen-toggle-tone: var(--tzen-toggle-ink);
+  --tzen-toggle-wash: 0%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--tzen-toggle-height);
+  min-width: var(--tzen-toggle-height);
+  gap: var(--tzen-toggle-gap);
+  padding: 0 var(--tzen-toggle-padding-inline);
+  font: 500 14px var(--tzen-font-family-body);
+  color: var(--tzen-toggle-tone);
+  background: color-mix(
+    in srgb,
+    var(--tzen-toggle-tone) var(--tzen-toggle-wash),
+    var(--tzen-toggle-paper)
+  );
+  border: var(--tzen-toggle-border-width) solid
+    color-mix(
+      in srgb,
+      var(--tzen-toggle-tone) var(--tzen-toggle-border-opacity),
+      transparent
+    );
+  border-radius: var(--tzen-toggle-radius);
+  outline: none;
+  transition:
+    background-color var(--tzen-toggle-duration) var(--tzen-ease-in-out),
+    border-color var(--tzen-toggle-duration) var(--tzen-ease-in-out),
+    transform var(--tzen-toggle-duration) var(--tzen-ease-out);
+}
+[data-theme="Dark"] .tzen-toggle {
+  --tzen-toggle-theme: var(--tzen-toggle-dark-accent);
+  --tzen-toggle-ink: #f3f5fa;
+  --tzen-toggle-paper: #202125;
+}
+.tzen-toggle[data-icon-only="true"] {
+  padding: 0;
+}
+.tzen-toggle [data-tzen-part="icon"],
+.tzen-toggle [data-tzen-part="icon"] svg {
+  display: flex;
+  width: var(--tzen-toggle-icon-size);
+  height: var(--tzen-toggle-icon-size);
+}
+.tzen-toggle:enabled {
+  cursor: pointer;
+}
+.tzen-toggle[aria-pressed="true"] {
+  --tzen-toggle-tone: var(--tzen-toggle-theme);
+  --tzen-toggle-wash: var(--tzen-toggle-selected-tint);
+}
+.tzen-toggle:enabled:is(:hover, :active) {
+  --tzen-toggle-wash: var(--tzen-toggle-hover-tint);
+}
+.tzen-toggle[aria-pressed="true"]:enabled:is(:hover, :active) {
+  --tzen-toggle-wash: calc(
+    var(--tzen-toggle-selected-tint) + var(--tzen-toggle-hover-tint)
+  );
+}
+.tzen-toggle:enabled:active {
+  transform: scale(var(--tzen-toggle-pressed-scale));
+  transition-duration: var(--tzen-duration-quick);
+}
+.tzen-toggle:enabled:active:not(:focus-visible) {
+  border-color: color-mix(in srgb, var(--tzen-toggle-theme) var(--tzen-action-press-opacity), transparent);
+}
+.tzen-toggle:focus-visible {
+  border-color: var(--tzen-toggle-theme);
+}
+.tzen-toggle:disabled {
+  opacity: var(--tzen-toggle-disabled-opacity);
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzen-toggle {
+    transition: none;
+  }
+}

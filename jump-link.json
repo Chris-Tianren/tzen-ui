@@ -1,0 +1,48 @@
+{
+  "tokens": {
+    "--tzen-jump-link-font-size": "var(--tzen-control-font-size)",
+    "--tzen-jump-link-font-weight": "var(--tzen-text-weight-medium)",
+    "--tzen-jump-link-gap": "2px",
+    "--tzen-jump-link-icon-size": "15px",
+    "--tzen-jump-link-underline-width": "1px",
+    "--tzen-jump-link-underline-offset": "4px",
+    "--tzen-jump-link-hover-translate-x": "1px",
+    "--tzen-jump-link-transition-duration": "var(--tzen-duration-default)",
+    "--tzen-jump-link-focus-width": "2px",
+    "--tzen-jump-link-focus-offset": "3px",
+    "--tzen-jump-link-focus-radius": "3px",
+    "--tzen-jump-link-accent-color": "var(--tzen-button-primary-color)"
+  },
+  "anatomy": [
+    [
+      "Label",
+      "Name the destination so the link makes sense when read on its own.",
+      "label"
+    ],
+    [
+      "Underline",
+      "A 1px line sits 4px below the text. It helps readers find a link inside a sentence.",
+      "underline"
+    ],
+    [
+      "Direction indicator",
+      "The arrow points up and right for an external site and right for a destination inside the app.",
+      "indicator"
+    ],
+    [
+      "Focus ring",
+      "A visible outline surrounds the entire link when you navigate with the keyboard. It stays outside the layout.",
+      "focus"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Link to a page, a section or an external resource. Use Inline in running text.",
+      "Use Plain where the layout already signals navigation. Keep the arrow visible when opening a new tab."
+    ],
+    "When to avoid": [
+      "Use a Button for actions such as saving changes or opening a dialog.",
+      "Use Copy Button to put a URL on the clipboard. Use Jump Link to visit it."
+    ]
+  }
+}

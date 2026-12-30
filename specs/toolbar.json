@@ -1,0 +1,205 @@
+{
+  "id": "toolbar",
+  "title": "Toolbar",
+  "order": 50,
+  "category": "Actions",
+  "inspector": "Toolbar",
+  "api": {
+    "surface": "bare, soft or floated",
+    "orientation": "horizontal or vertical"
+  },
+  "accessibility": "Label the toolbar and each icon action.",
+  "interaction": "Use arrows to move focus. Toggle Bold and move away to see selection persist. Undo and Redo act once. Pointer presses show a 30% accent border until release. Keyboard focus uses the full accent inside the same boundary.",
+  "related": [
+    "button-group",
+    "button"
+  ],
+  "source": "toolbar.json",
+  "overview": "Group actions that work on the same content. Try formatting the sample text, then undo and redo your changes.",
+  "states": [
+    "Default",
+    "Hover",
+    "Selected",
+    "Selected + Hover",
+    "Pressed",
+    "Keyboard focus",
+    "Disabled"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "variants": [
+    "bare",
+    "soft",
+    "floated"
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "padding": [
+          "--tzen-toolbar-padding"
+        ],
+        "gap": [
+          "--tzen-toolbar-group-gap"
+        ],
+        "border-radius": [
+          "--tzen-toolbar-border-radius"
+        ]
+      }
+    },
+    "button": {
+      "target": "self",
+      "properties": {
+        "height": [
+          "--tzen-button-height"
+        ],
+        "padding-inline": [
+          "--tzen-button-padding-inline"
+        ],
+        "border-radius": [
+          "--tzen-button-border-radius"
+        ],
+        "border-width": [
+          "--tzen-button-border-width"
+        ],
+        "background-color": [
+          "--tzen-button-background-color"
+        ],
+        "color": [
+          "--tzen-button-text-color"
+        ],
+        "border-color": [
+          "--tzen-button-border-color"
+        ],
+        "box-shadow": [
+          "--tzen-button-box-shadow"
+        ],
+        "font-size": [
+          "--tzen-button-font-size"
+        ],
+        "font-weight": [
+          "--tzen-button-font-weight"
+        ],
+        "transition-timing-function": ["--tzen-ease-in-out", "--tzen-ease-out"],
+        "transition-duration": [
+          "--tzen-button-transition-duration"
+        ],
+        "font-family": [
+          "--tzen-font-family-body"
+        ]
+      },
+      "selector": "[data-tzen-component=\"button\"]",
+      "states": {
+        "focus-visible": {
+          "border-color": [
+            "--tzen-action-focus"
+          ]
+        },
+        "pointer-press": {
+          "border-color": [
+            "--tzen-action-focus",
+            "--tzen-action-press-opacity"
+          ]
+        },
+        "active": {
+          "transform": [
+            "--tzen-button-press-translate-y",
+            "--tzen-button-press-scale"
+          ]
+        },
+        "hover": {
+          "background-color": [
+            "--tzen-button-text-color",
+            "--tzen-toolbar-hover-tint"
+          ]
+        },
+        "selected": {
+          "background-color": [
+            "--tzen-button-text-color",
+            "--tzen-toolbar-selected-tint"
+          ]
+        },
+        "selected-hover": {
+          "background-color": [
+            "--tzen-button-text-color",
+            "--tzen-toolbar-selected-tint",
+            "--tzen-toolbar-hover-tint"
+          ]
+        },
+        "icon-only": {
+          "width": [
+            "--tzen-button-height"
+          ],
+          "padding-inline": []
+        }
+      }
+    },
+    "group": {
+      "target": "self",
+      "properties": {
+        "gap": [
+          "--tzen-toolbar-item-gap"
+        ]
+      },
+      "selector": "[role=\"group\"]"
+    },
+    "separator": {
+      "target": "self",
+      "properties": {
+        "width": [
+          "--tzen-button-group-divider-width"
+        ],
+        "height": [
+          "--tzen-toolbar-separator-length"
+        ],
+        "background-color": [
+          "--tzen-button-group-divider-color"
+        ]
+      },
+      "selector": "[role=\"separator\"]",
+      "states": {
+        "vertical": {
+          "height": [
+            "--tzen-button-group-divider-width"
+          ],
+          "width": [
+            "--tzen-toolbar-separator-length"
+          ]
+        }
+      }
+    }
+  },
+  "insights": [
+    {
+      "id": "history",
+      "question": "Which tools should stay pressed?",
+      "fallback": "toggle",
+      "constraints": [
+        "Expose toggles with aria-pressed. Label each command and separate tool groups by purpose."
+      ],
+      "choices": [
+        {
+          "id": "toggle",
+          "label": "Formatting",
+          "when": [
+            "formatting"
+          ],
+          "recommendation": "Keep active formatting visibly pressed.",
+          "reason": "Hover adds a light tint. A stronger tint remains after the pointer leaves so people can see which formats still apply."
+        },
+        {
+          "id": "command",
+          "label": "History",
+          "when": [
+            "history"
+          ],
+          "recommendation": "Enable Undo and Redo only when there is a change to revisit.",
+          "reason": "A history command acts once. A pressed state would suggest a lasting mode."
+        }
+      ]
+    }
+  ]
+}

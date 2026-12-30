@@ -1,0 +1,150 @@
+{
+  "id": "label",
+  "title": "Label",
+  "order": 60,
+  "category": "Forms and selection",
+  "inspector": "Form",
+  "api": {
+    "htmlFor": "Matching control ID",
+    "requirement": "required, optional or none"
+  },
+  "accessibility": "Keep the visible name associated with its control.",
+  "interaction": "Clicking the label focuses its enabled input.",
+  "related": [
+    "input",
+    "field"
+  ],
+  "anatomy": [
+    [
+      "Label text",
+      "A short, persistent name. Clicking it focuses the associated control.",
+      "root"
+    ],
+    [
+      "Requirement marker",
+      "The red asterisk signals a required value. Set required on the control as well.",
+      "marker"
+    ],
+    [
+      "Control gap",
+      "Leave 6px below the label to keep it close to its control.",
+      "spacing"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Name a single control with a noun such as Work email.",
+      "Connect htmlFor to the control’s unique id. Mark optional fields consistently."
+    ],
+    "When to avoid": [
+      "Use a legend for a group of related choices.",
+      "Keep instructions and error messages outside the label."
+    ]
+  },
+  "overview": "Give a control a name that stays visible as you type.",
+  "states": [
+    "Default",
+    "Required",
+    "Optional",
+    "Invalid",
+    "Disabled"
+  ],
+  "diagram": "form",
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "gap": [
+          "--tzen-label-marker-gap"
+        ],
+        "font-size": [
+          "--tzen-label-font-size"
+        ],
+        "font-weight": [
+          "--tzen-label-font-weight"
+        ],
+        "line-height": [
+          "--tzen-label-line-height"
+        ],
+        "letter-spacing": [
+          "--tzen-label-letter-spacing"
+        ],
+        "color": [
+          "--tzen-field-foreground-rgb",
+          "--tzen-label-text-opacity"
+        ],
+        "font-family": [
+          "--tzen-font-family-body"
+        ]
+      },
+      "states": {
+        "disabled": {
+          "opacity": [
+            "--tzen-label-disabled-opacity"
+          ]
+        },
+        "invalid": {
+          "color": [
+            "--tzen-field-error-color"
+          ]
+        }
+      }
+    },
+    "marker": {
+      "target": "marker",
+      "properties": {
+        "font-size": [
+          "--tzen-label-marker-font-size"
+        ],
+        "color": [
+          "--tzen-field-muted-text-color"
+        ]
+      },
+      "states": {
+        "required": {
+          "color": [
+            "--tzen-field-error-color"
+          ]
+        }
+      }
+    },
+    "spacing": {
+      "target": "self",
+      "properties": {
+        "margin-bottom": [
+          "--tzen-label-control-gap"
+        ]
+      }
+    }
+  },
+  "insights": [
+    {
+      "id": "requirement",
+      "question": "Which fields need a marker?",
+      "fallback": "few",
+      "constraints": [
+        "Associate each label with its control. Set required on the input independently of the marker."
+      ],
+      "choices": [
+        {
+          "id": "few",
+          "label": "Few required",
+          "when": [
+            "few-required"
+          ],
+          "recommendation": "Mark required fields when most are optional.",
+          "reason": "A few stars point to the minimum needed to continue. Explain the star near the form."
+        },
+        {
+          "id": "many",
+          "label": "Few optional",
+          "when": [
+            "few-optional"
+          ],
+          "recommendation": "Mark the optional fields when nearly everything is required.",
+          "reason": "One word can identify what people can skip without repeating a star on every line."
+        }
+      ]
+    }
+  ]
+}

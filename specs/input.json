@@ -1,0 +1,256 @@
+{
+  "id": "input",
+  "title": "Input",
+  "order": 70,
+  "category": "Forms and selection",
+  "inspector": "Form",
+  "api": {
+    "type": "Native input type",
+    "readOnly": "Allow selection without editing"
+  },
+  "accessibility": "Use a persistent label and associate errors with aria-describedby.",
+  "interaction": "On focus, change only the existing border to the theme accent. Keep width, dimensions and shadow unchanged. Focus the invalid field. The border uses the accent while the label and message stay red. Leave the field to restore the error border if still invalid.",
+  "related": [
+    "label",
+    "textarea",
+    "field"
+  ],
+  "anatomy": [
+    [
+      "Container",
+      "The 32px surface has an 8px radius and a subtle inset shadow.",
+      "root"
+    ],
+    [
+      "Value",
+      "Text starts 12px from the inner edge. A placeholder disappears when typing begins.",
+      "value"
+    ],
+    [
+      "Focus border",
+      "Focus changes only the existing border to the theme accent. Errors remain visible in the label and message.",
+      "focus"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Collect a short, single-line value. Choose a matching type and autocomplete hint.",
+      "Use read-only for a value people can still select and copy."
+    ],
+    "When to avoid": [
+      "Use a textarea for paragraphs or a selection control for fixed choices.",
+      "Never rely on a placeholder or a red border alone. Provide a label and explain how to fix errors."
+    ]
+  },
+  "overview": "Enter a single line of text. Hover over Work email, then click or press Tab to see focus.",
+  "states": [
+    "Default",
+    "Hover",
+    "Focus",
+    "Invalid",
+    "Invalid + Focus",
+    "Disabled",
+    "Read-only"
+  ],
+  "diagram": "form",
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "height": [
+          "--tzen-input-height"
+        ],
+        "padding-inline": [
+          "--tzen-input-padding-inline"
+        ],
+        "border-radius": [
+          "--tzen-input-border-radius"
+        ],
+        "border-width": [
+          "--tzen-input-border-width"
+        ],
+        "border-color": [
+          "--tzen-field-foreground-rgb",
+          "--tzen-input-border-opacity"
+        ],
+        "background-color": [
+          "--tzen-field-background-color"
+        ],
+        "box-shadow": [
+          "--tzen-field-foreground-rgb",
+          "--tzen-input-inset-shadow-opacity"
+        ],
+        "transition-timing-function": ["--tzen-ease-in-out"],
+        "transition-duration": [
+          "--tzen-input-transition-duration"
+        ]
+      },
+      "states": {
+        "hover": {
+          "border-color": [
+            "--tzen-field-foreground-rgb",
+            "--tzen-input-border-opacity-hover"
+          ]
+        },
+        "focus": {
+          "border-color": [
+            "--tzen-field-focus-rgb",
+            "--tzen-input-border-opacity-focus"
+          ]
+        },
+        "invalid": {
+          "border-color": [
+            "--tzen-field-error-color"
+          ]
+        }
+      }
+    },
+    "value": {
+      "target": "self",
+      "properties": {
+        "font-size": [
+          "--tzen-input-font-size"
+        ],
+        "font-weight": [
+          "--tzen-input-font-weight"
+        ],
+        "color": [
+          "--tzen-field-text-rgb"
+        ],
+        "font-family": [
+          "--tzen-font-family-body"
+        ]
+      }
+    },
+    "placeholder": {
+      "target": "self",
+      "properties": {
+        "color": [
+          "--tzen-field-text-rgb",
+          "--tzen-input-placeholder-opacity"
+        ]
+      },
+      "pseudo": "::placeholder"
+    },
+    "focus": {
+      "target": "self",
+      "properties": {
+        "border-color": [
+          "--tzen-field-focus-rgb",
+          "--tzen-input-border-opacity-focus"
+        ]
+      },
+      "when": "focus"
+    }
+  },
+  "insights": [
+    {
+      "id": "height",
+      "question": "How tall should an input be?",
+      "fallback": "dense",
+      "constraints": [
+        "Preserve legibility and sufficient space for touch.",
+        "Use --tzen-input-height for local overrides. Example heights are illustrative."
+      ],
+      "choices": [
+        {
+          "id": "focused",
+          "label": "Focused task",
+          "when": [
+            "primary-task",
+            "touch"
+          ],
+          "recommendation": "Try a taller field when entering one value is the main task.",
+          "reason": "Extra space draws attention and gives people more room to tap.",
+          "exampleHeight": "44px"
+        },
+        {
+          "id": "dense",
+          "label": "Dense form",
+          "when": [
+            "dense"
+          ],
+          "recommendation": "Start with the default height for a compact form.",
+          "reason": "Shorter fields keep related details in view. Check that each is easy to tap."
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "question": "Where should the label go?",
+      "fallback": "above",
+      "constraints": [
+        "Keep the label associated with the input."
+      ],
+      "choices": [
+        {
+          "id": "above",
+          "label": "Above",
+          "when": [
+            "narrow",
+            "long-labels"
+          ],
+          "recommendation": "Place labels above fields on narrow screens.",
+          "reason": "Long labels can wrap without squeezing the space for typing."
+        },
+        {
+          "id": "left",
+          "label": "Left",
+          "when": [
+            "short-labels-wide"
+          ],
+          "recommendation": "Try left labels when labels are short and space is wide.",
+          "reason": "This saves vertical space but leaves less room for the value."
+        }
+      ]
+    },
+    {
+      "id": "placeholder",
+      "question": "Is a placeholder enough?",
+      "fallback": "visible",
+      "constraints": [
+        "Keep a persistent visible label."
+      ],
+      "choices": [
+        {
+          "id": "visible",
+          "label": "Visible label",
+          "when": [],
+          "recommendation": "Keep the label visible and use the placeholder for an example.",
+          "reason": "Once both fields are filled, only the label still tells you what the address is for."
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "question": "When should validation appear?",
+      "fallback": "blur",
+      "constraints": [
+        "Preserve the value and associate errors with aria-describedby. Set aria-invalid on failure.",
+        "Validate again on submit."
+      ],
+      "choices": [
+        {
+          "id": "typing",
+          "label": "While typing",
+          "when": [
+            "character-limit",
+            "password-rules"
+          ],
+          "recommendation": "Give live feedback for rules people can act on as they type, like a character limit.",
+          "reason": "Replay the email to see how an early error can interrupt typing."
+        },
+        {
+          "id": "blur",
+          "label": "On blur",
+          "when": [
+            "email",
+            "complete-value"
+          ],
+          "recommendation": "Wait until people leave the field when a complete value is needed.",
+          "reason": "This avoids flagging an email address halfway through typing."
+        }
+      ]
+    }
+  ]
+}

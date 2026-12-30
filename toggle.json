@@ -1,0 +1,19 @@
+{
+  "tokens": {
+    "--tzen-toggle-height": "32px",
+    "--tzen-toggle-radius": "8px",
+    "--tzen-toggle-border-width": "1px",
+    "--tzen-toggle-icon-size": "16px",
+    "--tzen-toggle-padding-inline": "12px",
+    "--tzen-toggle-gap": "6px",
+    "--tzen-toggle-accent": "#145bd7",
+    "--tzen-toggle-dark-accent": "#83b3ff",
+    "--tzen-toggle-border-opacity": "0%",
+    "--tzen-toggle-selected-tint": "12%",
+    "--tzen-toggle-hover-tint": "6%",
+    "--tzen-toggle-disabled-opacity": "51%",
+    "--tzen-toggle-pressed-scale": "98.5%",
+    "--tzen-toggle-duration": "var(--tzen-duration-default)",
+    "--tzen-action-press-opacity": "30%"
+  }
+}

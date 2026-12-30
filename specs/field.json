@@ -1,0 +1,98 @@
+{
+  "id": "field",
+  "status": "draft",
+  "title": "Field",
+  "order": 90,
+  "category": "Forms and selection",
+  "inspector": "Field",
+  "api": {
+    "label": "Visible name",
+    "description": "Persistent hint",
+    "error": "Validation message",
+    "required": "Mark the input as required"
+  },
+  "accessibility": "Associate the label, hint and error with the same input.",
+  "interaction": "An error preserves the value. Correcting the address clears the error.",
+  "related": [
+    "input",
+    "label"
+  ],
+  "anatomy": [
+    [
+      "Label",
+      "Names the value and indicates whether it is required.",
+      "label"
+    ],
+    [
+      "Input",
+      "Accepts a single line of text.",
+      "input"
+    ],
+    [
+      "Feedback",
+      "A hint remains visible when an error appears.",
+      "description"
+    ]
+  ],
+  "usage": {
+    "When to use": [
+      "Collect a value that needs instructions or validation."
+    ],
+    "When to avoid": [
+      "Use a fieldset and legend for a group of choices."
+    ]
+  },
+  "overview": "Keep a label, an input and feedback together. Try entering an incomplete email address.",
+  "states": [
+    "Default",
+    "Invalid",
+    "Disabled",
+    "Read-only"
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {}
+    },
+    "label": {
+      "target": "self",
+      "properties": {},
+      "selector": "[data-tzen-component=\"label\"]",
+      "base": "label.root"
+    },
+    "input": {
+      "target": "self",
+      "properties": {},
+      "selector": "[data-tzen-component=\"input\"]",
+      "base": "input.root"
+    },
+    "description": {
+      "target": "description",
+      "properties": {
+        "font-size": [
+          "--tzen-field-feedback-font-size"
+        ],
+        "margin-top": [
+          "--tzen-field-feedback-gap"
+        ],
+        "color": [
+          "--tzen-field-muted-text-color"
+        ]
+      }
+    },
+    "error": {
+      "target": "error",
+      "properties": {
+        "font-size": [
+          "--tzen-field-feedback-font-size"
+        ],
+        "margin-top": [
+          "--tzen-field-feedback-gap"
+        ],
+        "color": [
+          "--tzen-field-error-color"
+        ]
+      }
+    }
+  }
+}

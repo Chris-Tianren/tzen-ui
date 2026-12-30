@@ -1,0 +1,126 @@
+.cb-box,
+.tzen-field,
+.tzen-label,
+.tzen-input {
+  --tzen-field-foreground-rgb: 24 28 40;
+  --tzen-field-text-rgb: 32 33 35;
+  --tzen-field-focus-rgb: 20 91 215;
+  --tzen-field-error-color: #b42a2a;
+  --tzen-field-background-color: white;
+  --tzen-field-muted-text-color: #71717a;
+}
+:is([data-theme="Dark"], .cb-preview[data-dark="true"]) :is(.cb-box, .tzen-field, .tzen-label, .tzen-input) {
+  --tzen-field-foreground-rgb: 245 246 250;
+  --tzen-field-text-rgb: 248 248 250;
+  --tzen-field-focus-rgb: 131 179 255;
+  --tzen-field-background-color: #202124;
+  --tzen-field-error-color: #ff9090;
+  --tzen-field-muted-text-color: #b9bbc2;
+}
+.tzen-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tzen-label-marker-gap);
+  margin-bottom: var(--tzen-label-control-gap);
+  font: var(--tzen-label-font-weight) var(--tzen-label-font-size)/var(--tzen-label-line-height)
+    var(--tzen-font-family-body);
+  letter-spacing: var(--tzen-label-letter-spacing);
+  color: rgb(var(--tzen-field-foreground-rgb) / var(--tzen-label-text-opacity));
+}
+.tzen-label > span:last-child[aria-hidden] {
+  font-size: var(--tzen-label-marker-font-size);
+  font-weight: 400;
+  color: var(--tzen-field-muted-text-color);
+}
+.tzen-label[data-invalid],
+.tzen-label > span:last-child[aria-hidden="true"] {
+  color: var(--tzen-field-error-color);
+}
+.tzen-label[data-disabled] {
+  opacity: var(--tzen-label-disabled-opacity);
+  cursor: not-allowed;
+}
+.tzen-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--tzen-input-height);
+  padding: 0 var(--tzen-input-padding-inline);
+  font: var(--tzen-input-font-weight) var(--tzen-input-font-size) var(--tzen-font-family-body);
+  background: var(--tzen-field-background-color);
+  color: rgb(var(--tzen-field-text-rgb));
+  border-radius: var(--tzen-input-border-radius);
+  border: var(--tzen-input-border-width) solid rgb(var(--tzen-field-foreground-rgb) / var(--tzen-input-border-opacity));
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / var(--tzen-input-inset-shadow-opacity));
+  transition: border-color var(--tzen-input-transition-duration) var(--tzen-ease-in-out);
+}
+.tzen-input::placeholder {
+  color: rgb(var(--tzen-field-text-rgb) / var(--tzen-input-placeholder-opacity));
+  opacity: 1;
+}
+.tzen-input:enabled:hover:where(:not(:focus)) {
+  border-color: rgb(var(--tzen-field-foreground-rgb) / var(--tzen-input-border-opacity-hover));
+}
+.tzen-input:focus {
+  border-color: rgb(var(--tzen-field-focus-rgb) / var(--tzen-input-border-opacity-focus));
+  outline: none;
+}
+.tzen-input:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+.tzen-input:is([aria-invalid="true"], [data-invalid]):not(:focus) {
+  border-color: var(--tzen-field-error-color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzen-input {
+    transition: none;
+  }
+}
+
+.tzen-textarea {
+  display: block;
+  height: auto;
+  min-height: var(--tzen-textarea-min-height, 72px);
+  max-height: var(--tzen-textarea-max-height, 288px);
+  padding-block: 8px;
+  line-height: 20px;
+  resize: vertical;
+}
+
+/* Draw the grip independently of the scrollbar track. */
+.tzen-textarea {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1 8L8 1M5 8L8 5' stroke='%23808080' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px bottom 4px;
+  background-attachment: scroll;
+  clip-path: inset(0 round var(--tzen-input-border-radius));
+  --tzen-textarea-scrollbar-color: rgb(var(--tzen-field-foreground-rgb) / 28%);
+}
+.tzen-textarea::-webkit-scrollbar { width: 10px; background: transparent; }
+.tzen-textarea::-webkit-scrollbar-track {
+  margin-block: max(5px, var(--tzen-input-border-radius));
+  background: transparent;
+  box-shadow: none;
+}
+.tzen-textarea::-webkit-scrollbar-button { display: none; }
+.tzen-textarea::-webkit-scrollbar-thumb {
+  background: var(--tzen-textarea-scrollbar-color);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 99px;
+  min-height: 24px;
+}
+.tzen-textarea::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--tzen-field-foreground-rgb) / 45%); }
+.tzen-textarea::-webkit-scrollbar-corner,
+.tzen-textarea::-webkit-resizer { background: transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  .tzen-textarea { scrollbar-color: var(--tzen-textarea-scrollbar-color) transparent; scrollbar-width: thin; }
+}
+.tzen-field { min-width:0; text-align:left; }
+.tzen-field > div {
+ margin-top:var(--tzen-field-feedback-gap);
+ font:400 var(--tzen-field-feedback-font-size)/1.5 var(--tzen-font-family-body);
+ color:var(--tzen-field-muted-text-color);
+}
+.tzen-field > [role=alert] { color:var(--tzen-field-error-color); }

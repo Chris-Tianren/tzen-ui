@@ -1,0 +1,145 @@
+{
+  "id": "copy-button",
+  "title": "Copy Button",
+  "order": 30,
+  "category": "Actions",
+  "inspector": "Copy",
+  "api": {
+    "value": "Text to copy",
+    "label": "Accessible action name"
+  },
+  "accessibility": "Announce the copy result without moving focus.",
+  "interaction": "Confirm success only after the clipboard write succeeds.",
+  "related": [
+    "button"
+  ],
+  "source": "copy-button.json",
+  "overview": "Copy a value to the clipboard and confirm the result in place.",
+  "states": [
+    "Rest",
+    "Copied",
+    "Error"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "transition-duration": [
+          "--tzen-motion-soft-duration"
+        ],
+        "transition-timing-function": [
+          "--tzen-motion-soft-ease-press"
+        ]
+      },
+      "base": "button.root",
+      "states": {
+        "hover": {
+          "transform": [
+            "--tzen-motion-soft-hover-scale"
+          ]
+        },
+        "active": {
+          "transform": [
+            "--tzen-motion-soft-press-translate-y",
+            "--tzen-motion-soft-press-scale"
+          ]
+        },
+        "quiet": {
+          "color": []
+        }
+      },
+      "behavior": {
+        "reset-delay": [
+          "--tzen-motion-soft-feedback-duration"
+        ]
+      }
+    },
+    "icon": {
+      "target": "idle",
+      "properties": {},
+      "selector": "svg"
+    },
+    "idle": {
+      "target": "idle",
+      "properties": {
+        "gap": [
+          "--tzen-button-content-gap"
+        ],
+        "transition-duration": [
+          "--tzen-motion-soft-enter-duration"
+        ],
+        "transition-delay": [
+          "--tzen-motion-soft-enter-delay"
+        ],
+        "transition-timing-function": [
+          "--tzen-motion-soft-ease-in"
+        ]
+      },
+      "states": {
+        "hidden": {
+          "transition-duration": [
+            "--tzen-motion-soft-exit-duration"
+          ],
+          "filter": [
+            "--tzen-motion-soft-blur-radius"
+          ],
+          "transition-timing-function": [
+            "--tzen-motion-soft-ease-out"
+          ],
+          "transition-delay": []
+        }
+      }
+    },
+    "feedback": {
+      "target": "feedback",
+      "properties": {},
+      "base": "copy-button.idle"
+    },
+    "check": {
+      "target": "feedback",
+      "properties": {
+        "animation-duration": [
+          "--tzen-motion-soft-draw-duration"
+        ],
+        "animation-delay": [
+          "--tzen-motion-soft-draw-delay"
+        ],
+        "animation-timing-function": [
+          "--tzen-motion-soft-ease-draw"
+        ]
+      },
+      "selector": "svg.tzen-draw path",
+      "when": "success"
+    },
+    "swap": {
+      "target": "swap",
+      "properties": {}
+    }
+  },
+  "insights": [
+    {
+      "id": "confirmation",
+      "question": "Where should confirmation appear?",
+      "fallback": "local",
+      "constraints": [
+        "Only confirm a successful clipboard write. Announce the result without moving focus."
+      ],
+      "choices": [
+        {
+          "id": "local",
+          "label": "Copy",
+          "when": [
+            "clipboard"
+          ],
+          "recommendation": "Confirm in place and reserve room for both labels.",
+          "reason": "A stable target makes it clear which value was copied, even in a list."
+        }
+      ]
+    }
+  ]
+}

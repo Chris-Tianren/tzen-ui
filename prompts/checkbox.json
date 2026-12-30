@@ -1,0 +1,8 @@
+{
+  "description": "Use a checkbox group for independent choices with a shared parent.",
+  "prompt": "Build a Tzen UI CheckboxGroup named “{Group}” with options {Options}. Derive the parent checkbox’s mixed state from the selected values. Allow Space and label clicks to toggle. Change only the existing border to a theme color on focus, without an outer ring.",
+  "fields": {
+    "Group": "Email notifications",
+    "Options": "Comments, mentions, weekly summary"
+  }
+}

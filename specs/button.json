@@ -1,0 +1,170 @@
+{
+  "id": "button",
+  "title": "Button",
+  "order": 10,
+  "category": "Actions",
+  "inspector": "Button",
+  "api": {
+    "variant": "Choose a visual emphasis",
+    "size": "sm, md or lg",
+    "loading": "Show progress"
+  },
+  "accessibility": "Name icon-only buttons with aria-label.",
+  "interaction": "Press Enter or Space to activate once.",
+  "related": [
+    "button-group",
+    "copy-button"
+  ],
+  "source": "button.json",
+  "overview": "Trigger an action and show its progress in place.",
+  "states": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Loading",
+    "Disabled"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "height": [
+          "--tzen-button-height"
+        ],
+        "padding-inline": [
+          "--tzen-button-padding-inline"
+        ],
+        "border-radius": [
+          "--tzen-button-border-radius"
+        ],
+        "border-width": [
+          "--tzen-button-border-width"
+        ],
+        "background-color": [
+          "--tzen-button-background-color"
+        ],
+        "color": [
+          "--tzen-button-text-color"
+        ],
+        "border-color": [
+          "--tzen-button-border-color"
+        ],
+        "box-shadow": [
+          "--tzen-button-box-shadow"
+        ],
+        "font-size": [
+          "--tzen-button-font-size"
+        ],
+        "font-weight": [
+          "--tzen-button-font-weight"
+        ],
+        "transition-timing-function": ["--tzen-ease-in-out", "--tzen-ease-out"],
+        "transition-duration": [
+          "--tzen-button-transition-duration"
+        ],
+        "font-family": [
+          "--tzen-font-family-body"
+        ]
+      },
+      "states": {
+        "active": {
+          "transform": [
+            "--tzen-button-press-translate-y",
+            "--tzen-button-press-scale"
+          ]
+        },
+        "focus-visible": {
+          "outline-color": [
+            "--tzen-button-primary-color"
+          ]
+        },
+        "icon-only": {
+          "width": [
+            "--tzen-button-height"
+          ],
+          "padding-inline": []
+        }
+      }
+    },
+    "content": {
+      "target": "content",
+      "properties": {
+        "gap": [
+          "--tzen-button-content-gap"
+        ],
+        "font-size": [
+          "--tzen-button-font-size"
+        ],
+        "font-weight": [
+          "--tzen-button-font-weight"
+        ],
+        "color": [
+          "--tzen-button-text-color"
+        ]
+      }
+    },
+    "icon": {
+      "target": "content",
+      "properties": {},
+      "selector": "svg"
+    },
+    "spinner": {
+      "target": "spinner",
+      "properties": {}
+    }
+  },
+  "insights": [
+    {
+      "id": "emphasis",
+      "question": "Which action deserves emphasis?",
+      "fallback": "single",
+      "constraints": [
+        "Name each action by its outcome."
+      ],
+      "choices": [
+        {
+          "id": "single",
+          "label": "Clear next step",
+          "when": [
+            "primary-task"
+          ],
+          "recommendation": "Emphasize the next step and keep the alternative quieter.",
+          "reason": "A single strong action helps people spot the expected path."
+        },
+        {
+          "id": "peer",
+          "label": "Equal choices",
+          "when": [
+            "peer-actions"
+          ],
+          "recommendation": "Give equally useful actions the same weight.",
+          "reason": "A primary color can suggest a preference where neither choice is better."
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "question": "What should move while saving?",
+      "fallback": "stable",
+      "constraints": [
+        "Prevent a second submission while pending. Preserve the accessible name."
+      ],
+      "choices": [
+        {
+          "id": "stable",
+          "label": "Save",
+          "when": [
+            "async-action"
+          ],
+          "recommendation": "Keep the button’s width while showing progress.",
+          "reason": "When the label gives way to a spinner, nearby actions stay under the pointer."
+        }
+      ]
+    }
+  ]
+}

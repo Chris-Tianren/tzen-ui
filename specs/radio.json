@@ -1,0 +1,138 @@
+{
+  "id": "radio",
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "gap": ["--tzen-radio-label-gap"],
+        "min-height": ["--tzen-radio-min-target-size"],
+        "padding-inline": ["--tzen-radio-min-target-size", "--tzen-radio-size"],
+        "font-family": ["--tzen-font-family-body"]
+      },
+      "states": {
+        "disabled": {
+          "opacity": ["--tzen-radio-disabled-opacity"]
+        }
+      }
+    },
+    "box": {
+      "target": "box",
+      "properties": {
+        "width": ["--tzen-radio-size"],
+        "height": ["--tzen-radio-size"],
+        "border-width": ["--tzen-radio-border-width"],
+        "border-color": ["--tzen-choice-foreground-rgb", "--tzen-radio-border-opacity"],
+        "background-color": ["--tzen-radio-background-color", "--tzen-choice-background-color"],
+        "box-shadow": ["--tzen-radio-inset-shadow-opacity"],
+        "transition-timing-function": ["--tzen-ease-in-out", "--tzen-ease-out"],
+        "transition-duration": ["--tzen-radio-transition-duration"]
+      },
+      "states": {
+        "hover": {
+          "border-color": ["--tzen-choice-foreground-rgb", "--tzen-radio-border-opacity-hover"]
+        },
+        "checked": {
+          "background-color": ["--tzen-radio-background-color-checked"],
+          "border-color": ["--tzen-radio-background-color-checked"],
+          "box-shadow": []
+        },
+        "invalid": {
+          "border-color": ["--tzen-radio-error-border-color"]
+        },
+        "active": {
+          "transform": ["--tzen-radio-press-scale"]
+        },
+        "focus": {
+          "border-color": ["--tzen-field-focus-rgb", "--tzen-input-border-opacity-focus"]
+        },
+        "checked-focus": {
+          "border-color": ["--tzen-field-focus-rgb"]
+        }
+      }
+    },
+    "group": {
+      "target": "group",
+      "properties": {
+        "gap": ["--tzen-radio-group-gap"]
+      }
+    },
+    "control": {
+      "target": "control",
+      "properties": {}
+    },
+    "dot": {
+      "target": "box",
+      "pseudo": "::after",
+      "properties": {
+        "width": ["--tzen-radio-dot-size"],
+        "background-color": ["--tzen-radio-indicator-color"],
+        "transition-timing-function": ["--tzen-ease-out"],
+        "transition-duration": ["--tzen-radio-dot-duration"]
+      }
+    },
+    "label": {
+      "target": "copy",
+      "properties": {
+        "gap": ["--tzen-radio-description-gap"]
+      }
+    }
+  },
+  "title": "Radio",
+  "order": 110,
+  "category": "Forms and selection",
+  "inspector": "Radio",
+  "source": "radio.json",
+  "overview": "Choose a subscription plan. Switch between monthly and yearly billing to compare sample prices without losing your selection.",
+  "anatomy": [
+    ["Group", "Each group has a shared name and an accessible label.", "group"],
+    ["Circle", "The border changes color on focus.", "box"],
+    ["Dot", "The center dot marks the current choice.", "dot"],
+    ["Label", "Click the label or description to select an option.", "label"]
+  ],
+  "usage": {
+    "When to use": ["Offer a short list of mutually exclusive choices."],
+    "When to avoid": ["Use checkboxes when several answers can apply."]
+  },
+  "states": ["Unchecked", "Checked", "Hover", "Focus", "Invalid", "Disabled"],
+  "api": {
+    "RadioGroup.name": "Shared form name. Generated if omitted.",
+    "value": "Unique option value",
+    "defaultChecked": "Initial selection",
+    "checked": "Controlled selection",
+    "description": "Supporting text",
+    "trailing": "Additional detail such as a price"
+  },
+  "interaction": "Arrow keys move the selection within one group.",
+  "accessibility": "Provide an accessible group name and a visible label for each option.",
+  "related": ["checkbox", "label"],
+  "insights": [
+    {
+      "id": "comparison",
+      "question": "What belongs beside a choice?",
+      "fallback": "simple",
+      "constraints": [
+        "Give each decision its own named group. Make the full option label clickable."
+      ],
+      "choices": [
+        {
+          "id": "simple",
+          "label": "Simple choice",
+          "when": [
+            "simple-choice"
+          ],
+          "recommendation": "Use short labels when the difference is already clear.",
+          "reason": "Extra descriptions slow down a choice people can make from the names alone."
+        },
+        {
+          "id": "details",
+          "label": "Compare plans",
+          "when": [
+            "compare-options"
+          ],
+          "recommendation": "Align prices and put the key difference under each name.",
+          "reason": "People can compare costs down one edge and select a plan by clicking its description."
+        }
+      ]
+    }
+  ]
+}

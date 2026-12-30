@@ -1,0 +1,16 @@
+{
+ "primitive":{
+  "scale-995":0.995,
+  "blue-600":"#145bd7","white":"#ffffff","red-700":"#bc3434","gray-950":"#202123","gray-100":"#eff0f2","gray-300":"#d7d9de","red-50":"#ffebea","red-800":"#ba2220",
+  "font-sans":"\"DM Sans Variable\", system-ui, sans-serif",
+  "size-32":"32px","size-16":"16px","size-14":"14px","size-12":"12px","size-8":"8px","size-6":"6px","size-4":"4px","size-1":"1px",
+  "weight-500":500,"weight-400":400,"duration-0": "0ms", "duration-90": "90ms", "duration-160": "160ms", "duration-250": "250ms", "duration-350": "350ms",
+  "curve-linear": "linear", "curve-in": "cubic-bezier(0.4, 0, 1, 1)", "curve-out": "cubic-bezier(0.2, 0.75, 0.25, 1)", "curve-in-out": "cubic-bezier(0.4, 0, 0.2, 1)", "curve-expressive": "cubic-bezier(0.16, 1, 0.3, 1)","opacity-50":"50%","opacity-65":"65%"
+ },
+ "semantic":{
+  "action-press-scale":"scale-995",
+  "color-primary":"blue-600","color-background-control":"white","color-text-on-primary":"white","color-border-error":"red-700","color-text-primary":"gray-950","color-background-secondary":"gray-100","color-border-subtle":"gray-300","color-background-danger":"red-50","color-text-danger":"red-800",
+  "font-family-body":"font-sans","control-height":"size-32","choice-size":"size-16","control-padding-inline":"size-12","control-border-radius":"size-8","control-border-width":"size-1","control-font-size":"size-14","text-weight-medium":"weight-500","text-weight-regular":"weight-400","control-gap":"size-6","choice-label-gap":"size-8","choice-group-gap":"size-4","duration-instant": "duration-0", "duration-quick": "duration-90", "duration-default": "duration-160", "duration-gentle": "duration-250", "duration-slow": "duration-350",
+  "ease-linear": "curve-linear", "ease-in": "curve-in", "ease-out": "curve-out", "ease-in-out": "curve-in-out", "ease-expressive": "curve-expressive","duration-feedback":"duration-160","duration-enter":"duration-160","opacity-disabled":"opacity-50","opacity-border-focus":"opacity-65"
+ }
+}

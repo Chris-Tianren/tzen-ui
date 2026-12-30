@@ -1,0 +1,10 @@
+{
+  "description": "A copy button puts a value on the clipboard. Place it next to the content it copies and confirm the result in place.",
+  "prompt": "Place a Tzen UI CopyButton beside the {Content}. Set label to \u201c{Label}\u201d, bind value to {Source}, and set copiedLabel to \u201c{Confirmation}\u201d. Only confirm success after the clipboard write succeeds. Disable the button when the value is empty and allow a retry on failure.",
+  "fields": {
+    "Content": "invite link",
+    "Label": "Copy link",
+    "Source": "the full invitation URL",
+    "Confirmation": "Copied"
+  }
+}

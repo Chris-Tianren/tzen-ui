@@ -1,0 +1,121 @@
+.tzen-switch {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  vertical-align: middle;
+  gap: var(--tzen-switch-label-gap);
+  min-height: var(--tzen-switch-target);
+  cursor: pointer;
+  font: 400 14px/1.45 var(--tzen-font-family-body);
+}
+.tzen-switch[data-label-position="start"] {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+.tzen-switch > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+.tzen-switch-track {
+  --tzen-switch-accent: var(--tzen-switch-on);
+  --tzen-switch-fill: var(--tzen-switch-off);
+  --tzen-switch-foreground: #1c202a;
+  --tzen-switch-contrast: black 52%;
+  --tzen-switch-size: calc(
+    var(--tzen-switch-height) - 2 * var(--tzen-switch-inset)
+  );
+  --tzen-switch-extra: 0px;
+  --tzen-switch-offset: 0px;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: var(--tzen-switch-width);
+  height: var(--tzen-switch-height);
+  background: var(--tzen-switch-fill);
+  border: var(--tzen-switch-border-width) solid transparent;
+  border-radius: var(--tzen-switch-radius);
+  transition:
+    background-color var(--tzen-switch-duration) var(--tzen-ease-in-out),
+    border-color var(--tzen-switch-duration) var(--tzen-ease-in-out);
+}
+[data-theme="Dark"] .tzen-switch-track {
+  --tzen-switch-accent: var(--tzen-switch-on-dark);
+  --tzen-switch-fill: var(--tzen-switch-off-dark);
+  --tzen-switch-foreground: #f4f5fa;
+  --tzen-switch-contrast: white 70%;
+}
+.tzen-switch-track > span {
+  position: absolute;
+  inset: calc(var(--tzen-switch-inset) - var(--tzen-switch-border-width)) auto
+    auto calc(var(--tzen-switch-inset) - var(--tzen-switch-border-width));
+  width: calc(var(--tzen-switch-size) + var(--tzen-switch-extra));
+  height: var(--tzen-switch-size);
+  border-radius: var(--tzen-switch-thumb-radius);
+  background: var(--tzen-switch-thumb-color);
+  box-shadow: 0 1px 3px rgb(0 0 0 / var(--tzen-switch-thumb-shadow));
+  transform: translateX(var(--tzen-switch-offset));
+  transition:
+    transform var(--tzen-switch-duration) var(--tzen-switch-ease),
+    width var(--tzen-switch-duration) var(--tzen-switch-ease);
+}
+.tzen-switch input:checked + .tzen-switch-track,
+.tzen-switch-track[data-on="true"] {
+  --tzen-switch-fill: var(--tzen-switch-accent);
+  --tzen-switch-offset: calc(
+    var(--tzen-switch-width) - var(--tzen-switch-height) -
+      var(--tzen-switch-extra)
+  );
+}
+.tzen-switch
+  input:enabled:hover
+  + .tzen-switch-track:is(:not([data-state]), [data-state="Live"]),
+.tzen-switch-track[data-state="Hover"] {
+  background-color: color-mix(
+    in srgb,
+    var(--tzen-switch-fill),
+    var(--tzen-switch-foreground) var(--tzen-switch-hover)
+  );
+}
+.tzen-switch
+  input:enabled:active
+  + .tzen-switch-track:is(:not([data-state]), [data-state="Live"]),
+.tzen-switch-track[data-state="Pressed"] {
+  --tzen-switch-extra: var(--tzen-switch-stretch);
+  border-color: color-mix(
+    in srgb,
+    var(--tzen-switch-accent) var(--tzen-action-press-opacity),
+    transparent
+  );
+}
+.tzen-switch input:focus-visible + .tzen-switch-track,
+.tzen-switch-track[data-state="Focus"] {
+  border-color: var(--tzen-switch-accent);
+}
+.tzen-switch input:checked:focus-visible + .tzen-switch-track,
+.tzen-switch-track[data-state="Focus"][data-on="true"] {
+  border-color: color-mix(
+    in srgb,
+    var(--tzen-switch-accent),
+    var(--tzen-switch-contrast)
+  );
+}
+.tzen-switch-track[data-state="Disabled"],
+.tzen-switch input:disabled ~ span {
+  opacity: var(--tzen-switch-disabled-opacity);
+}
+.tzen-switch:has(:disabled) {
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzen-switch-track,
+  .tzen-switch-track > span {
+    transition: none;
+  }
+}

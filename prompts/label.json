@@ -1,0 +1,17 @@
+{
+  "description": "A label names a field and stays visible as people type. Clicking it focuses the associated control. Keep the required marker consistent with form validation.",
+  "prompt": "Pair a Tzen UI Label with a Tzen UI {Control}. Use \u201c{Label}\u201d as the visible label. Set both htmlFor and the control\u2019s id to \u201c{ID}\u201d. Set requirement to {Requirement}. Only mark the control as required when requirement is required. Clicking the label should focus the control.",
+  "fields": {
+    "Control": [
+      "Input",
+      "Textarea"
+    ],
+    "Label": "Work email",
+    "ID": "work-email",
+    "Requirement": [
+      "required",
+      "optional",
+      "none"
+    ]
+  }
+}

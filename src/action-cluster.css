@@ -1,0 +1,21 @@
+.tzen-action-cluster {
+  --tzen-action-focus: var(--tzen-toggle-accent);
+}
+[data-theme="Dark"] .tzen-action-cluster {
+  --tzen-action-focus: var(--tzen-toggle-dark-accent);
+}
+.tzen-action-cluster
+  :is(.tzen-button, .joined > button):enabled:not([data-disabled]):active:not(
+    :focus-visible
+  ) {
+  border-color: color-mix(
+    in srgb,
+    var(--tzen-action-focus) var(--tzen-action-press-opacity),
+    transparent
+  );
+}
+.tzen-action-cluster :is(.tzen-button, .joined > button):focus-visible {
+  border-color: var(--tzen-action-focus);
+  outline: none;
+  z-index: 2;
+}

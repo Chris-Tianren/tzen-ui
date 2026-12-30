@@ -1,0 +1,173 @@
+{
+  "id": "switch",
+  "title": "Switch",
+  "order": 140,
+  "category": "Forms and selection",
+  "inspector": "Switch",
+  "overview": "Turn a setting on or off. Try changing how file names and sizes appear below.",
+  "states": ["Off", "On", "Hover", "Pressed", "Keyboard focus", "Disabled"],
+  "anatomy": [
+    [
+      "Hit area",
+      "The label and track share a target at least 36px tall. Click either to switch once.",
+      "root"
+    ],
+    [
+      "Track",
+      "The 34 \u00d7 20px track reserves a 1px border. Keyboard focus changes only its color.",
+      "track"
+    ],
+    [
+      "Thumb",
+      "The 16px thumb sits 2px from the edge and stretches 2px toward the center on press.",
+      "thumb"
+    ],
+    [
+      "Label",
+      "Keep the name stable as the setting changes. The label sits 10px from the track.",
+      "label"
+    ]
+  ],
+  "interaction": "Tab to a setting and press Space. A pointer press stretches the thumb. Release clears the press feedback while the setting stays in effect.",
+  "accessibility": "A native checkbox with role=switch exposes the checked state. Use a visible label. Never use a mixed state. Respect reduced motion by showing the new position immediately.",
+  "api": {
+    "children": "Visible setting name.",
+    "checked": "Controlled boolean. Update it from event.target.checked in onChange.",
+    "defaultChecked": "Initial uncontrolled state.",
+    "onChange": "Native input change handler.",
+    "labelPosition": "end (default) or start for a settings row.",
+    "disabled": "Prevent changes and skip keyboard navigation.",
+    "name, value, id, ref": "Forwarded to the native input.",
+    "className, style": "Applied to the outer label."
+  },
+  "usage": {
+    "When to use": [
+      "Apply a reversible preference immediately, such as showing file extensions.",
+      "Place the switch after its label in a settings list."
+    ],
+    "When to avoid": [
+      "Use Checkbox for choices that wait for submission.",
+      "Use Toggle for editor tools and Radio for exclusive named choices."
+    ]
+  },
+  "related": ["checkbox", "toggle", "radio"],
+  "parts": {
+    "root": {
+      "target": "self",
+      "properties": {
+        "min-height": ["--tzen-switch-target"],
+        "gap": ["--tzen-switch-label-gap"]
+      }
+    },
+    "control": {
+      "target": "control",
+      "properties": {
+        "width": [],
+        "height": []
+      }
+    },
+    "track": {
+      "target": "track",
+      "properties": {
+        "width": ["--tzen-switch-width"],
+        "height": ["--tzen-switch-height"],
+        "border-radius": ["--tzen-switch-radius"],
+        "border-width": ["--tzen-switch-border-width"],
+        "border-color": [],
+        "background-color": ["--tzen-switch-fill"],
+        "transition-timing-function": ["--tzen-ease-in-out"],
+        "transition-duration": ["--tzen-switch-duration"]
+      },
+      "states": {
+        "hover": {
+          "background-color": ["--tzen-switch-fill", "--tzen-switch-hover"]
+        },
+        "checked": {
+          "background-color": ["--tzen-switch-accent"]
+        },
+        "checked-hover": {
+          "background-color": ["--tzen-switch-accent", "--tzen-switch-hover"]
+        },
+        "pointer-press": {
+          "border-color": [
+            "--tzen-switch-accent",
+            "--tzen-action-press-opacity"
+          ]
+        },
+        "focus-visible": {
+          "border-color": ["--tzen-switch-accent"]
+        },
+        "checked-focus-visible": {
+          "border-color": ["--tzen-switch-accent", "--tzen-switch-contrast"]
+        },
+        "disabled": {
+          "opacity": ["--tzen-switch-disabled-opacity"]
+        }
+      }
+    },
+    "thumb": {
+      "target": "thumb",
+      "properties": {
+        "width": ["--tzen-switch-height", "--tzen-switch-inset"],
+        "height": ["--tzen-switch-height", "--tzen-switch-inset"],
+        "border-radius": ["--tzen-switch-thumb-radius"],
+        "background-color": ["--tzen-switch-thumb-color"],
+        "box-shadow": ["--tzen-switch-thumb-shadow"],
+        "transform": ["--tzen-switch-width", "--tzen-switch-height"],
+        "transition-duration": ["--tzen-switch-duration"],
+        "transition-timing-function": ["--tzen-switch-ease"]
+      },
+      "behavior": {
+        "Pressed stretch": ["--tzen-switch-stretch"]
+      },
+      "states": {
+        "active": {
+          "width": [
+            "--tzen-switch-height",
+            "--tzen-switch-inset",
+            "--tzen-switch-stretch"
+          ]
+        }
+      }
+    },
+    "label": {
+      "target": "label",
+      "properties": {
+        "font-family": ["--tzen-font-family-body"],
+        "color": []
+      },
+      "states": {
+        "disabled": {
+          "opacity": ["--tzen-switch-disabled-opacity"]
+        }
+      }
+    }
+  },
+  "insights": [
+    {
+      "id": "commit",
+      "question": "When should the change take effect?",
+      "fallback": "immediate",
+      "constraints": [
+        "Keep the setting name stable. Use a binary state.",
+        "If a separate save is required, prefer a checkbox."
+      ],
+      "choices": [
+        {
+          "id": "deferred",
+          "label": "On save",
+          "when": ["requires-save", "batch-edit"],
+          "recommendation": "Use a checkbox when people review changes before saving.",
+          "reason": "The check represents a pending choice. The file name should stay unchanged until Save."
+        },
+        {
+          "id": "immediate",
+          "label": "Immediately",
+          "when": ["immediate", "preference"],
+          "recommendation": "Use a switch when the setting takes effect right away.",
+          "reason": "The file name changes with the switch, so people can verify the result and reverse it in one step."
+        }
+      ]
+    }
+  ]
+}
